@@ -78,9 +78,9 @@ AI 直接在本地代码库上修改，改完自动跑测试验证，开发者�
 
 ### 第 1 步：安装与接入（半天）
 
-1. 在开发机上安装太乙智启 CLI（见[安装指南](/getting-started/installation)）
-2. 配置模型服务与认证
-3. 在项目根目录试运行，让 AI 熟悉代码库结构
+1. 在开发机上安装太乙智启 CLI（见[安装指南](/getting-started/installation)与 [CLI 使用指南](/user-guide/cli-guide)）
+2. 登录后端、选择智能体，保持命令执行与文件写入的人工审批
+3. 在项目根目录试运行，让 AI 熟悉代码库结构；高级配置见 [CLI 完整手册](https://snz1dp.github.io/taiyiflow-cli/)
 
 ### 第 2 步：沉淀团队技能（2-3 天）
 

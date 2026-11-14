@@ -1,12 +1,86 @@
 # 集成示例
 
-> 这篇文档提供可直接运行的集成代码示例，覆盖 cURL、Python 和 JavaScript 三种语言。
+> 这篇文档提供集成代码示例，覆盖官方 Python / Java SDK，以及 cURL、Python 和 JavaScript 原生协议调用。
 
 ## 前置条件
 
 - 已获取 API Key（参见[认证与鉴权](/integration/authentication)）
 - 已知道目标 Flow 的 ID 或名称
 - 后端服务地址（以下示例使用 `http://localhost:7860`）
+
+---
+
+## 官方 SDK 快速开始
+
+Web 页面嵌入请使用 [JS SDK](/integration/jssdk)；Python / Java 后台、命令行程序、微服务或数字员工请使用对应服务端 SDK。SDK 直接连接后端，不依赖智能体前端。
+
+如果你要直接使用终端客户端，而不是开发 Python / Java 程序，请转到 [CLI 使用指南](/user-guide/cli-guide)或 [CLI 完整手册](https://snz1dp.github.io/taiyiflow-cli/)。
+
+| SDK | 运行环境 | 适用场景 | 完整文档 |
+|-----|----------|----------|----------|
+| Python SDK | Python 3.11+ | `asyncio` 多会话、异步事件流、Hook、工具/MCP、Worker CLI | [Python SDK 外部文档](https://snz1dp.github.io/taiyiflow-pythonsdk/) |
+| Java SDK | Java 21+ 运行时 | 虚拟线程多会话、Hook、工具/MCP、DigitalWorker、Spring Boot | [Java SDK 外部文档](https://snz1dp.github.io/taiyiflow-javasdk/) |
+
+:::warning 版本与安全
+SDK 的安装方式、当前版本和真实平台验收状态以外部文档为准。API Key 通过环境变量注入；本地工具、Shell、MCP 和浏览器能力应按最小权限显式开启。
+:::
+
+### Python SDK：异步流式对话
+
+```python
+import asyncio
+import os
+
+from taiyiagent import TaiyiAgent
+
+
+async def main() -> None:
+    async with TaiyiAgent(
+        base_url=os.environ["TAIYIFLOW_BASE_URL"],
+        api_key=os.environ["TAIYIFLOW_API_KEY"],
+        flow_id=os.environ["TAIYIFLOW_FLOW_ID"],
+    ) as agent:
+        session = agent.session()
+        async for event in session.chat("你好，请介绍一下你自己"):
+            if event.message_text is not None:
+                print(event.message_text, end="", flush=True)
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
+```
+
+```bash
+export TAIYIFLOW_BASE_URL=http://localhost:7860
+export TAIYIFLOW_API_KEY=your-api-key
+export TAIYIFLOW_FLOW_ID=my-flow
+```
+
+一个 `TaiyiAgent` 绑定一个 Flow，可创建多个相互隔离的会话；`pause()`、`cancel()`、`attach()`、`resume()` 等执行控制及 `DigitalWorker` 配置见外部文档。
+
+### Java SDK：流式对话
+
+```java
+TaiyiAgent agent = TaiyiAgent.builder()
+    .baseUrl("http://localhost:7860")
+    .apiKey("your-api-key")
+    .flowId("my-flow")
+    .build();
+
+AgentSession session = agent.newSession();
+session.onStream(new StreamHook() {
+    @Override
+    public void onChunk(String sessionId, String chunk) {
+        System.out.print(chunk);
+    }
+});
+
+session.chat("你好，请介绍一下你自己");
+session.await();
+agent.shutdown();
+```
+
+Java SDK 的 Maven 依赖、内置工具插件、Spring Boot Starter 与 Worker 容器部署见外部文档。
 
 ---
 
@@ -322,5 +396,8 @@ for line in response.iter_lines(decode_unicode=True):
 | 客户端工具回调 | [客户端工具协议](/integration/client-tool-protocol) |
 | 技能注入 | [技能注入机制](/integration/skill-injection) |
 | WebSocket 实时通信 | [WebSocket 接口](/integration/websocket-api) |
+| 终端任务与本地自动化 | [CLI 使用指南](/user-guide/cli-guide) · [完整手册](https://snz1dp.github.io/taiyiflow-cli/) |
 | Web 页面嵌入 | [JS SDK 集成](/integration/jssdk) |
-| 部署完整对话前端 | [智能体前端集成与二次开发](/integration/chatui) |
+| Python 后台 / 数字员工 | [Python SDK 外部文档](https://snz1dp.github.io/taiyiflow-pythonsdk/) |
+| Java 后台 / Spring Boot / 数字员工 | [Java SDK 外部文档](https://snz1dp.github.io/taiyiflow-javasdk/) |
+| 部署完整智能体前端 | [智能体前端集成与二次开发](/integration/chatui) |

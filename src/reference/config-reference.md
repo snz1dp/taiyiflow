@@ -4,19 +4,35 @@
 
 ## CLI 配置项
 
+CLI 的持久化配置默认保存在 `~/.snz1dp/config/taiyiflow.yaml`，可通过 `SNZ1DP_HOME` 重定位根目录。下表列出常用项，完整配置、浏览器与桌面自动化设置见 [CLI 配置参考](https://snz1dp.github.io/taiyiflow-cli/configuration)。
+
 | 配置项 | 取值 | 默认值 | 说明 |
 |--------|------|--------|------|
-| `backend_base_url` | URL | - | 后端服务地址 |
+| `backend_base_url` | URL | `https://snz1.cn` | 后端服务地址 |
+| `default_flow` | 智能体 ID / 名称 | 自动选择 | 默认智能体 |
+| `approval_mode` | `confirm` / `auto` / `readonly` | `confirm` | 本地命令执行审批模式 |
 | `external_resource_access_policy` | `confirm` / `deny` / `allow` | `confirm` | 工作目录外资源访问策略 |
-| `write_confirmation_policy` | `direct` / 其他 | - | 文件写入审查策略 |
-| `agent_auto_loop_max_rounds` | `0-100` | - | 智能体自动续跑最大轮次，0 为禁用 |
+| `shell_sandbox_mode` | `off` / `auto` / `enforce` | `auto` | Shell 沙盒模式 |
+| `write_confirmation_policy` | `confirm` / `direct` | `confirm` | 文件写入审查策略 |
+| `audit_enabled` | `true` / `false` | `false` | 本地审计开关 |
+| `cross_session_memory_enabled` | `true` / `false` | `true` | 跨会话记忆开关 |
+| `stream_protocol` | `auto` / `sse` / `websocket` | `auto` | 流式传输协议 |
+| `agent_auto_loop_max_rounds` | `0-10000` | `0` | 单次请求内自动续跑最大轮次，0 为禁用 |
 
 ### 配置命令
 
 ```bash
-./taiyiflow-cli config show
-./taiyiflow-cli config set <key> <value>
+taiyiflow-cli config path
+taiyiflow-cli config show
+taiyiflow-cli config set <key> <value>
+taiyiflow-cli config unset <key>
 ```
+
+单次任务可通过 `task --config-override key=value` 临时覆盖配置。敏感令牌由登录流程加密写入，不要手工编辑。
+
+:::warning 高权限配置
+`approval_mode=auto`、`write_confirmation_policy=direct` 与 `external_resource_access_policy=allow` 会减少人工确认，仅应在可信目录和明确授权的任务中使用。`shell_sandbox_mode=auto` 在沙盒不可用时可能回退为无沙盒；强制隔离请使用 `enforce`，并先运行 `taiyiflow-cli doctor` 检查环境。
+:::
 
 ### 兼容性说明
 
@@ -163,7 +179,7 @@
 | `components_path` | list[str] | 内置组件目录 | 组件搜索路径；环境变量 `TAIYIFLOW_COMPONENTS_PATH` 会追加到列表 |
 | `load_flows_path` | str | - | 从指定目录加载流程定义 |
 | `laod_prompts_path` | str | - | 从指定目录加载提示定义 |
-| `chatui_sub_head` | str | 平台宣传语 | ChatUI 子标题 |
+| `chatui_sub_head` | str | 平台宣传语 | 智能体前端子标题 |
 | `basic_data_version` | int | `0` | 基础数据版本号 |
 | `remove_api_keys` | bool | `false` | 是否在日志和错误消息中移除 API 密钥 |
 | `markdowns` | dict | `{}` | 内置 Markdown 文档内容 |

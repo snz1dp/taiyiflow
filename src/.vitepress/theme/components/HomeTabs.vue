@@ -15,7 +15,7 @@ const advantages = [
   { title: '模型不锁定', desc: '支持接入任意大模型（国产/国际），按任务灵活切换组合', icon: '🔀' },
   { title: '私有化部署', desc: '数据不出内网，支持 Docker / K8s / 离线环境部署', icon: '🏠' },
   { title: '多端覆盖', desc: '桌面客户端、Web、小程序、CLI 终端多种使用方式，覆盖所有角色', icon: '📱' },
-  { title: '开放集成', desc: 'SSE / WebSocket / REST / JS SDK 四种接入方式，5 分钟嵌入现有系统', icon: '🔌' },
+  { title: '开放集成', desc: 'SSE / WebSocket / REST 与 JS / Python / Java SDK，灵活接入现有系统', icon: '🔌' },
   { title: '技能扩展', desc: '声明式技能包 + MCP 协议，能力边界持续扩展', icon: '🧩' }
 ]
 
@@ -29,6 +29,7 @@ const scenarios = [
 const quickLinks = [
   { title: '产品概览', desc: '3 分钟了解太乙智启', icon: '📖', link: '/overview/what-is-taiyiflow' },
   { title: '快速上手', desc: '按角色选择你的路径', icon: '🚀', link: '/quick-start/' },
+  { title: 'CLI 终端', desc: '本地任务、技能与自动化', icon: '💻', link: '/user-guide/cli-guide' },
   { title: '场景方案', desc: '找到你的业务场景', icon: '🎯', link: '/scenarios/' },
   { title: '集成开发', desc: 'API 与 SDK 接入', icon: '🔌', link: '/integration/overview' },
   { title: '厂商指南', desc: '基于太乙智启构建产品', icon: '🏢', link: '/vendor-guide/' },

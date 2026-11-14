@@ -51,40 +51,28 @@ docker compose up -d
 
 ## 第 3 步：跑通核心 API（30 分钟）
 
-### 3.1 认证
+### 3.1 准备认证凭据
 
-```bash
-# 获取 Token（具体方式见认证文档）
-curl -X POST "http://localhost:8000/api/v1/auth/token" \
-  -H "Content-Type: application/json" \
-  -d '{"client_id": "your-client-id", "client_secret": "your-secret"}'
-```
+从部署环境的登录流程或 XEAI 用户中心获取 access token，通过 `Authorization: Bearer YOUR_TOKEN` 传递。私有化独立部署也可能使用网关注入的用户凭据头，具体以环境配置为准。完整规则见[认证与鉴权](/integration/authentication)。
 
 ### 3.2 流式对话
 
 ```bash
-curl -N -X POST "http://localhost:8000/api/v1/stream" \
+curl -N -X POST "http://localhost:7860/api/v1/run/my-flow/stream" \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer YOUR_TOKEN" \
   -d '{
-    "input": "你好",
+    "input_value": "你好",
+    "request_type": "ask",
     "session_id": "vendor-demo-001"
   }'
 ```
 
-### 3.3 会话管理
+将 `my-flow` 替换为智能服务 ID 或名称。响应中 `message` 事件的 `data.chunk` 是文本分片，`close` 表示本次输出结束。
 
-```bash
-# 创建会话分组
-curl -X POST "http://localhost:8000/api/v1/sessions" \
-  -H "Authorization: Bearer YOUR_TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{"title": "客户咨询会话"}'
+### 3.3 保持会话上下文
 
-# 获取会话历史
-curl "http://localhost:8000/api/v1/sessions/{session_id}/messages" \
-  -H "Authorization: Bearer YOUR_TOKEN"
-```
+后续请求继续携带相同的 `session_id`，即可在同一上下文中多轮对话。需要按项目或设备归类会话时，使用[会话分组接口](/reference/api/session)。
 
 ## 第 4 步：嵌入前端页面（30 分钟）
 
@@ -99,21 +87,20 @@ curl "http://localhost:8000/api/v1/sessions/{session_id}/messages" \
 <body>
   <div id="taiyi-chat" style="width: 400px; height: 600px;"></div>
 
-  <script src="https://your-cdn/taiyiflow-jssdk/dist/index.umd.js"></script>
+  <script src="https://snz1.cn/taiyi/jssdk/umd/taiyiflow.js"></script>
   <script>
-    TaiyiChat.init({
-      container: '#taiyi-chat',
-      apiBase: 'http://localhost:8000',
-      token: 'YOUR_TOKEN',
-      theme: {
-        primaryColor: '#1890ff',  // 匹配你的产品品牌色
-        borderRadius: '8px'
-      }
+    const sdk = new TaiyiSDK({
+      agentUrl: 'https://your-platform/taiyi/chat/my-flow',
+      containerMode: true,
+      containerSelector: '#taiyi-chat',
+      origin: 'https://your-platform'
     });
   </script>
 </body>
 </html>
 ```
+
+将 `agentUrl` 和 `origin` 替换为实际对话页地址与站点源。JS SDK 通过 iframe 嵌入智能体前端，登录态由对话页的 Cookie 或平台 SSO 建立，不在 SDK 初始化参数中传递后端 token。
 
 ### 使用 API 自定义 UI
 
