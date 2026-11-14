@@ -42,26 +42,25 @@ const baseConfig = defineConfig({
       { text: '场景方案', link: '/scenarios/' },
 
       { text: '集成开发', link: '/integration/overview' },
-      { text: '厂商指南', link: '/vendor-guide/' },
-      { text: '技能开发', link: '/skill-development/skill-basics' },
-      { text: '参考手册', link: '/reference/api/stream' },
       {
-        text: '开发手册',
+        text: '更多资源',
         items: [
+          { text: '厂商指南', link: '/vendor-guide/' },
+          { text: '技能开发', link: '/skill-development/skill-basics' },
+          { text: '参考手册', link: '/reference/api/stream' },
           { text: 'CLI 客户端', link: cliDocsUrl, target: '_blank', rel: 'noopener noreferrer' },
           { text: 'JS SDK', link: jsSdkDocsUrl, target: '_blank', rel: 'noopener noreferrer' },
           { text: 'Python SDK', link: pythonSdkDocsUrl, target: '_blank', rel: 'noopener noreferrer' },
-          { text: 'Java SDK', link: javaSdkDocsUrl, target: '_blank', rel: 'noopener noreferrer' }
+          { text: 'Java SDK', link: javaSdkDocsUrl, target: '_blank', rel: 'noopener noreferrer' },
+          // GitHub Pages 没有这些站点服务，仅自有站点展示
+          ...(isRootSite
+            ? [
+                { text: '开始对话', link: 'https://snz1.cn/taiyi/chat', target: '_blank', rel: 'noopener noreferrer' },
+                { text: '软件下载', link: 'https://snz1.cn/taiyi/bundles/', target: '_blank', rel: 'noopener noreferrer' }
+              ]
+            : [])
         ]
-      },
-      // 「开始对话」「软件下载」指向 snz1.cn 站点服务，使用自定义组件渲染原生 <a>
-      // 仅在自有站点部署时展示；GitHub Pages 上没有这些服务，予以隐藏
-      ...(isRootSite
-        ? [
-            { component: 'RootNavLink', props: { text: '开始对话', href: 'https://snz1.cn/taiyi/chat' } },
-            { component: 'RootNavLink', props: { text: '软件下载', href: 'https://snz1.cn/taiyi/bundles/' } }
-          ]
-        : [])
+      }
     ],
 
     sidebar: {
