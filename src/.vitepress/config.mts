@@ -2,10 +2,14 @@ import { defineConfig } from 'vitepress'
 import { withMermaid } from 'vitepress-plugin-mermaid'
 
 const basePath = process.env.VITEPRESS_BASE_PATH || '/taiyi/docs/'
+const jsSdkDocsUrl = 'https://snz1dp.github.io/taiyiflow-jssdk/'
+const pythonSdkDocsUrl = 'https://snz1dp.github.io/taiyiflow-pythonsdk/'
+const javaSdkDocsUrl = 'https://snz1dp.github.io/taiyiflow-javasdk/'
+const cliDocsUrl = 'https://snz1dp.github.io/taiyiflow-cli/'
 
 // 双渠道部署：
-// - 自有站点（默认）：base = '/taiyi/docs/'，导航包含指向站点根目录服务的「开始对话」「软件下载」
-// - GitHub Pages：base = '/taiyiflow/'（通过 VITEPRESS_BASE_PATH 注入），根目录服务不存在，隐藏这两个入口
+// - 自有站点（默认）：base = '/taiyi/docs/'，导航包含指向 https://snz1.cn 的「开始对话」「软件下载」
+// - GitHub Pages：base = '/taiyiflow/'（通过 VITEPRESS_BASE_PATH 注入），隐藏这两个入口
 const isRootSite = basePath === '/taiyi/docs/'
 
 const baseConfig = defineConfig({
@@ -34,19 +38,28 @@ const baseConfig = defineConfig({
     nav: [
       { text: '产品概览', link: '/overview/what-is-taiyiflow' },
       { text: '快速上手', link: '/quick-start/' },
+      { text: '使用指南', link: '/user-guide/web-chat' },
       { text: '场景方案', link: '/scenarios/' },
 
       { text: '集成开发', link: '/integration/overview' },
       { text: '厂商指南', link: '/vendor-guide/' },
       { text: '技能开发', link: '/skill-development/skill-basics' },
       { text: '参考手册', link: '/reference/api/stream' },
-      // 「开始对话」「软件下载」指向站点根目录下的其它服务，
-      // 不能走普通 link（会被 withBase 拼上 /taiyi/docs/），故用自定义组件渲染原生 <a>
+      {
+        text: '开发手册',
+        items: [
+          { text: 'CLI 客户端', link: cliDocsUrl, target: '_blank', rel: 'noopener noreferrer' },
+          { text: 'JS SDK', link: jsSdkDocsUrl, target: '_blank', rel: 'noopener noreferrer' },
+          { text: 'Python SDK', link: pythonSdkDocsUrl, target: '_blank', rel: 'noopener noreferrer' },
+          { text: 'Java SDK', link: javaSdkDocsUrl, target: '_blank', rel: 'noopener noreferrer' }
+        ]
+      },
+      // 「开始对话」「软件下载」指向 snz1.cn 站点服务，使用自定义组件渲染原生 <a>
       // 仅在自有站点部署时展示；GitHub Pages 上没有这些服务，予以隐藏
       ...(isRootSite
         ? [
-            { component: 'RootNavLink', props: { text: '开始对话', href: '/taiyi/chat' } },
-            { component: 'RootNavLink', props: { text: '软件下载', href: '/taiyi/bundles/' } }
+            { component: 'RootNavLink', props: { text: '开始对话', href: 'https://snz1.cn/taiyi/chat' } },
+            { component: 'RootNavLink', props: { text: '软件下载', href: 'https://snz1.cn/taiyi/bundles/' } }
           ]
         : [])
     ],
@@ -70,7 +83,56 @@ const baseConfig = defineConfig({
           items: [
             { text: '选择你的角色', link: '/quick-start/' },
             { text: '业务人员：10 分钟体验', link: '/quick-start/for-business-user' },
+            { text: '终端用户：CLI 快速上手', link: '/user-guide/cli-guide' },
+            { text: '开发者：20 分钟跑通 API', link: '/quick-start/for-developer' },
             { text: '厂商：搭建集成 Demo', link: '/quick-start/for-vendor' }
+          ]
+        },
+        {
+          text: '基础准备',
+          items: [
+            { text: '安装与部署', link: '/getting-started/installation' },
+            { text: '核心概念', link: '/getting-started/core-concepts' },
+            { text: '第一次对话', link: '/getting-started/first-conversation' }
+          ]
+        }
+      ],
+      '/getting-started/': [
+        {
+          text: '入门基础',
+          items: [
+            { text: '产品入门介绍', link: '/getting-started/introduction' },
+            { text: '安装与部署', link: '/getting-started/installation' },
+            { text: '核心概念', link: '/getting-started/core-concepts' },
+            { text: '第一次对话', link: '/getting-started/first-conversation' }
+          ]
+        }
+      ],
+      '/user-guide/': [
+        {
+          text: '客户端使用',
+          items: [
+            { text: 'Web 对话界面', link: '/user-guide/web-chat' },
+            { text: '桌面客户端', link: '/user-guide/desktop-app' },
+            { text: '智能体应用', link: '/user-guide/agent-apps' },
+            { text: 'CLI 命令行工具', link: '/user-guide/cli-guide' },
+            { text: 'CLI 完整手册（外部）', link: cliDocsUrl, target: '_blank', rel: 'noopener noreferrer' }
+          ]
+        },
+        {
+          text: '功能使用',
+          items: [
+            { text: '技能使用', link: '/user-guide/skills-usage' },
+            { text: '知识库检索', link: '/user-guide/knowledge-base' },
+            { text: '语音交互', link: '/user-guide/voice-interaction' },
+            { text: '文件处理', link: '/user-guide/file-handling' }
+          ]
+        },
+        {
+          text: '效率与帮助',
+          items: [
+            { text: '使用技巧', link: '/user-guide/tips-and-tricks' },
+            { text: '常见问题', link: '/user-guide/faq' }
           ]
         }
       ],
@@ -120,7 +182,10 @@ const baseConfig = defineConfig({
           text: '二、应用层',
           collapsed: false,
           items: [
-            { text: 'JS SDK 集成', link: '/integration/jssdk' },
+            { text: 'CLI 完整手册（外部）', link: cliDocsUrl, target: '_blank', rel: 'noopener noreferrer' },
+            { text: 'JS SDK 文档（外部）', link: jsSdkDocsUrl, target: '_blank', rel: 'noopener noreferrer' },
+            { text: 'Python SDK 文档（外部）', link: pythonSdkDocsUrl, target: '_blank', rel: 'noopener noreferrer' },
+            { text: 'Java SDK 文档（外部）', link: javaSdkDocsUrl, target: '_blank', rel: 'noopener noreferrer' },
             { text: '智能体前端集成与二次开发', link: '/integration/chatui' },
             { text: '集成代码示例', link: '/integration/examples' }
           ]
@@ -157,7 +222,10 @@ const baseConfig = defineConfig({
           items: [
             { text: '集成方式总览', link: '/integration/overview' },
             { text: '集成核心概念', link: '/integration/concepts' },
-            { text: 'JS SDK 集成', link: '/integration/jssdk' },
+            { text: 'CLI 完整手册（外部）', link: cliDocsUrl, target: '_blank', rel: 'noopener noreferrer' },
+            { text: 'JS SDK 文档（外部）', link: jsSdkDocsUrl, target: '_blank', rel: 'noopener noreferrer' },
+            { text: 'Python SDK 文档（外部）', link: pythonSdkDocsUrl, target: '_blank', rel: 'noopener noreferrer' },
+            { text: 'Java SDK 文档（外部）', link: javaSdkDocsUrl, target: '_blank', rel: 'noopener noreferrer' },
             { text: '智能体前端集成与二次开发', link: '/integration/chatui' },
             { text: '集成代码示例', link: '/integration/examples' },
             { text: '认证与鉴权', link: '/integration/authentication' },

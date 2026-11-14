@@ -8,8 +8,6 @@
 |------|----------|------|
 | 桌面客户端 | 普通用户、开发者 | ⭐ 简单 |
 | CLI 命令行 | 终端爱好者、开发者 | ⭐⭐ 中等 |
-| Web 部署 | 团队/企业使用 | ⭐⭐⭐ 需要运维 |
-| 源码部署 | 二次开发、深度定制 | ⭐⭐⭐⭐ 需要开发经验 |
 
 ---
 
@@ -19,7 +17,7 @@
 
 ### 下载
 
-从发布页面下载对应平台的安装包：
+从[软件下载](https://snz1.cn/taiyi/bundles/)下载对应平台的安装包：
 
 | 平台 | 格式 | 说明 |
 |------|------|------|
@@ -43,7 +41,7 @@
 
 ## 方式二：CLI 命令行工具
 
-CLI 是面向终端的智能体客户端，使用 Go 编写，提供 TUI（终端用户界面）交互。
+CLI 是面向终端的智能体客户端，使用 Go 编写，提供 TUI（终端用户界面）交互，支持本地工具、技能/MCP、定时任务和协同 Worker。完整安装说明见 [CLI 官方手册](https://snz1dp.github.io/taiyiflow-cli/getting-started)。
 
 ### 获取 CLI
 
@@ -53,7 +51,7 @@ CLI 是面向终端的智能体客户端，使用 Go 编写，提供 TUI（终�
 
 **方式 B：独立下载**
 
-从发布页面下载对应平台的 `taiyiflow-cli` 可执行文件。
+从[软件下载](https://snz1.cn/taiyi/bundles/)下载对应平台的 `taiyiflow-cli` 可执行文件。
 
 ### 登录
 
@@ -71,119 +69,21 @@ CLI 是面向终端的智能体客户端，使用 Go 编写，提供 TUI（终�
 ### 开始使用
 
 ```bash
+# 查看并选择默认智能体
+./taiyiflow-cli agents
+./taiyiflow-cli agents use 太乙智启
+
 # 进入交互式 TUI
 ./taiyiflow-cli
 
 # 单次任务模式
 ./taiyiflow-cli task "帮我整理当前目录下的 README"
+
+# 检查后端连接与本地工具链
+./taiyiflow-cli doctor
 ```
 
----
-
-## 方式三：Web 部署（团队使用）
-
-Web 部署包含后端服务、对话前端和管理前端三个部分。
-
-### 环境要求
-
-| 组件 | 要求 |
-|------|------|
-| 后端 | Python 3.12+、PostgreSQL/MySQL、Redis |
-| 对话前端 | Nginx 或任意静态服务器 |
-| 管理前端 | Nginx 或任意静态服务器 |
-
-### Docker 部署（推荐）
-
-```bash
-# 构建后端镜像
-cd taiyiflow/src/backend
-docker build -t taiyiflow-backend .
-
-# 构建对话前端镜像
-cd taiyiflow-chatui
-docker build -t taiyiflow-chatui .
-
-# 构建管理前端镜像
-cd dashweb
-docker build -t taiyiflow-dashweb .
-```
-
-:::warning
-生产环境部署前，请确保已配置好数据库连接、大模型 API Key 等环境变量。具体配置项参见[管理指南 - 部署架构](/admin-guide/deployment)。
-:::
-
----
-
-## 方式四：源码部署（开发者）
-
-适合需要二次开发或参与贡献的开发者。
-
-### 后端
-
-```bash
-# 1. 安装 Miniforge（Python 环境管理）
-# 下载地址：https://mirror.nju.edu.cn/github-release/conda-forge/miniforge/LatestRelease/
-
-# 2. 创建 Python 环境
-conda create -n taiyiflow python=3.12
-conda activate taiyiflow
-pip config set global.index-url https://pypi.tuna.tsinghua.edu.cn/simple
-
-# 3. 安装开发依赖
-cd taiyiflow
-make install_uv
-make install_dev_dependencies
-
-# 4. 初始化数据库
-# 参考 test/README.md 进行数据库和本地文件初始化
-
-# 5. 启动后端（VSCode 中选择 Debug Backend 运行）
-```
-
-### 对话前端
-
-```bash
-# 需要 Node.js 20
-nvm use 20
-
-cd taiyiflow-chatui
-npm i -g @quasar/cli
-npm install
-quasar dev
-```
-
-### 管理前端
-
-```bash
-cd dashweb
-npm i -g @quasar/cli
-npm install
-quasar dev
-```
-
-### CLI
-
-```bash
-cd taiyiflow-cli
-go build -o taiyiflow-cli .
-./taiyiflow-cli
-```
-
----
-
-## 常见问题
-
-**Q：Windows 下后端启动报 Opus 库错误？**
-
-```bash
-conda install -c conda-forge libopus -y
-```
-
-然后将 Conda 环境中的 `opus.dll` 复制到 `.venv\Scripts` 目录下。
-
-**Q：桌面端构建出现 OOM？**
-
-设置环境变量：`NODE_OPTIONS="--max-old-space-size=8192"`
+更多任务参数、安全审批与常驻协同见 [CLI 使用指南](/user-guide/cli-guide)。
 
 ---
 
