@@ -6,14 +6,14 @@
 
 TaiyiFlow JS SDK 是一个**零运行时依赖**的纯前端 SDK，核心能力：
 
-- **快速嵌入智能对话**：通过悬浮图标（Launcher）或容器模式，把智能体对话页（ChatUI）以 iframe 形式嵌入宿主页面
+- **快速嵌入智能对话**：通过悬浮图标（Launcher）或容器模式，把智能体对话页（智能体前端）以 iframe 形式嵌入宿主页面
 - **客户端工具注册（MCP 协议）**：让智能体调用宿主页面提供的业务函数
 - **技能注入**：向智能体注入提示词文本，定制其行为与领域知识
 - **深度融合（Deep Integration）**：智能体感知并操控宿主页面 DOM（快照、高亮、标注、表单填写、点击、滚动、查询）
 - **插件化扩展**、可观测性（错误边界/性能监控/健康检查）、本地权限控制
 
 :::tip 架构要点
-SDK 本身**不直接访问后端 API**。它把 `agentUrl` 指向的对话页装入 iframe，与后端的 SSE/WebSocket 流式通信由 iframe 内的 ChatUI 承担；SDK 与 ChatUI 之间通过 `window.postMessage` 双向通信。因此 SDK 层没有独立的 token/API Key 机制，登录态由对话页自身建立（同域 Cookie 或平台 SSO）。
+SDK 本身**不直接访问后端 API**。它把 `agentUrl` 指向的对话页装入 iframe，与后端的 SSE/WebSocket 流式通信由 iframe 内的智能体前端承担；SDK 与智能体前端之间通过 `window.postMessage` 双向通信。因此 SDK 层没有独立的 token/API Key 机制，登录态由对话页自身建立（同域 Cookie 或平台 SSO）。
 :::
 
 ```mermaid
@@ -23,7 +23,7 @@ graph TB
         TOOLS["业务工具 handler"]
         SDK --- TOOLS
     end
-    IFRAME["iframe：ChatUI 智能体对话页"]
+    IFRAME["iframe：智能体前端智能体对话页"]
     BACKEND["太乙智启后端平台"]
     SDK <-->|"postMessage 双向通信"| IFRAME
     IFRAME <-->|"SSE / WebSocket / REST"| BACKEND

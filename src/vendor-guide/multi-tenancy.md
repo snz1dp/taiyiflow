@@ -18,7 +18,7 @@ graph TD
         Q["模型代理配额<br/>/apiproxy/quotas"]
     end
     subgraph L3["第三层：品牌隔离"]
-        B["白标 ChatUI / JS SDK 主题<br/>按租户加载品牌配置"]
+        B["白标智能体前端 / JS SDK 主题<br/>按租户加载品牌配置"]
     end
     F1 --> Q
     F2 --> Q
@@ -97,7 +97,7 @@ sequenceDiagram
 
 | 品牌元素 | 隔离方式 |
 |----------|----------|
-| 对话窗主题色 / Logo | JS SDK 按租户初始化不同 `iconUrl`；ChatUI 主题变量按租户域名加载 |
+| 对话窗主题色 / Logo | JS SDK 按租户初始化不同 `iconUrl`；智能体前端主题变量按租户域名加载 |
 | 产品名 / 标题 | 白标构建时环境变量注入，或按域名运行时切换 |
 | 智能体名称与人设 | 每租户独立 Flow，提示词与 `agentName` 独立配置 |
 | 欢迎语 / 引导 | Flow 级配置 + 技能包按租户作用域授权 |

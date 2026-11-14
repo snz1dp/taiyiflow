@@ -210,15 +210,15 @@ stateDiagram-v2
 
 ## 六、JS SDK 场景的差异
 
-当客户端是 JS SDK（Web 嵌入）时，工具调用不走 HTTP 回调，而是通过 postMessage 在 SDK 与 iframe 内 ChatUI 之间传递：
+当客户端是 JS SDK（Web 嵌入）时，工具调用不走 HTTP 回调，而是通过 postMessage 在 SDK 与 iframe 内智能体前端之间传递：
 
 | 环节 | 消息 |
 |------|------|
-| ChatUI → SDK | `client_tool`（负载结构同上） |
-| SDK → ChatUI | `finish:client_tool`（携带回填了 `flow_id`/`session_id`/`message_id`/`run_id`/`call_id` 的结果） |
-| ChatUI → 后端 | `POST /api/v1/agents/client/call/result` |
+| 智能体前端 → SDK | `client_tool`（负载结构同上） |
+| SDK → 智能体前端 | `finish:client_tool`（携带回填了 `flow_id`/`session_id`/`message_id`/`run_id`/`call_id` 的结果） |
+| 智能体前端 → 后端 | `POST /api/v1/agents/client/call/result` |
 
-即 ChatUI 充当了「postMessage 协议」与「HTTP 回调协议」之间的适配层。SDK 侧只需实现 handler，无需关心 HTTP 回调。
+即智能体前端充当了「postMessage 协议」与「HTTP 回调协议」之间的适配层。SDK 侧只需实现 handler，无需关心 HTTP 回调。
 
 ## 七、权限与安全
 
@@ -232,7 +232,7 @@ stateDiagram-v2
 | 权限声明 | 工具 `meta.permissions` 声明所需权限，执行前逐项申请 |
 | 审计日志 | 记录每次工具调用的参数与结果 |
 
-ChatUI 桌面端内置了完整的审批与沙箱体系；JS SDK 提供浏览器侧的权限控制（`enableSecurity: true` 开启），涵盖权限申请、安全策略与审计日志。
+智能体前端桌面端内置了完整的审批与沙箱体系；JS SDK 提供浏览器侧的权限控制（`enableSecurity: true` 开启），涵盖权限申请、安全策略与审计日志。
 
 ## 错误处理清单
 

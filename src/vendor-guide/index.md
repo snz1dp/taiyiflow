@@ -29,7 +29,7 @@ graph LR
 | **多租户隔离** | App 作为租户隔离单元，数据 / 配额 / 品牌三层隔离 | [多租户架构](/vendor-guide/multi-tenancy) |
 | **完整集成协议** | SSE / WebSocket / REST 全接口，任意语言后端可调用 | [集成方式总览](/integration/overview) |
 | **前端快速嵌入** | JS SDK（npm 包 `taiyiflow`）零依赖嵌入对话窗口 | [JS SDK 集成](/integration/jssdk) |
-| **白标前端** | ChatUI 预留品牌、主题、图标、协议文档等全套定制点 | [白标定制](/vendor-guide/white-label) |
+| **白标前端** | 智能体前端预留品牌、主题、图标、协议文档等全套定制点 | [白标定制](/vendor-guide/white-label) |
 | **客户端工具协议** | AI 可回调厂商业务系统的函数，打通"对话 → 业务操作" | [客户端工具协议](/integration/client-tool-protocol) |
 | **技能系统** | 一份 Markdown 即可向 AI 注入行业知识与行为规范 | [技能注入机制](/integration/skill-injection) |
 | **模型配额管理** | 模型代理层提供节点供应、配额、请求日志能力 | [计费与配额](/vendor-guide/billing-and-quota) |
@@ -40,7 +40,7 @@ graph LR
 | 你的业务形态 | 推荐模式 | 起步动作 |
 |--------------|----------|----------|
 | 已有 SaaS 产品，想加 AI 功能 | 产品集成 | 用 JS SDK 嵌入对话窗口，注册业务工具 → [2 小时跑通 Demo](/quick-start/for-vendor) |
-| 想推出一条独立的 AI 产品线 | 白标定制 | 部署 ChatUI + 替换品牌 → [白标定制指南](/vendor-guide/white-label) |
+| 想推出一条独立的 AI 产品线 | 白标定制 | 部署智能体前端 + 替换品牌 → [白标定制指南](/vendor-guide/white-label) |
 | 服务政企 / 信创 / 数据不出域客户 | OEM 交付 | 私有化部署 + License 管理 → [OEM 分发与授权](/vendor-guide/oem-distribution) |
 | 行业方案商（AEC / 制造 / 金融等） | 产品集成 + 行业技能包 | 用技能系统沉淀行业知识 → [构建产品](/vendor-guide/product-building) |
 
@@ -49,7 +49,7 @@ graph LR
 ```mermaid
 graph TB
     subgraph VENDOR["厂商产品层（你构建的）"]
-        UI["你的产品前端 / 白标 ChatUI"]
+        UI["你的产品前端 / 白标智能体前端"]
         BIZ["你的业务系统"]
         BILL["你的计费/运营系统"]
     end
@@ -77,7 +77,7 @@ graph TB
 
 厂商的核心工作在三件事上：
 
-1. **前端体验**：用 JS SDK 嵌入或白标 ChatUI，让 AI 能力出现在你的产品里
+1. **前端体验**：用 JS SDK 嵌入或白标智能体前端，让 AI 能力出现在你的产品里
 2. **业务打通**：通过客户端工具协议 / MCP 工具，让 AI 能调用你的业务函数与数据
 3. **行业知识**：通过技能包 + 知识库，把行业规范与经验注入 AI
 

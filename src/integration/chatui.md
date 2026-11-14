@@ -1,10 +1,10 @@
 # 智能体前端集成与二次开发
 
-> 本篇是应用层文档：介绍如何部署与定制太乙智启对话前端 **taiyiflow-chatui**。它既是独立的智能体客户端产品（Web SPA + 桌面端），也是 JS SDK 中 iframe 加载的对话页面。
+> 本篇是应用层文档：介绍如何部署与定制太乙智启智能体前端。它既是独立的智能体客户端产品（Web SPA + 桌面端），也是 JS SDK 中 iframe 加载的对话页面。
 
-## ChatUI 是什么
+## 智能体前端是什么
 
-taiyiflow-chatui 是太乙智启平台的**一体化智能体前端**，不是单纯的聊天 UI，而是「对话 + 客户端工具执行 + 技能管理 + MCP + 语音通话 + 子任务协作」的完整 Agent 客户端。
+智能体前端是太乙智启平台的**一体化智能体前端**，不是单纯的聊天 UI，而是「对话 + 客户端工具执行 + 技能管理 + MCP + 语音通话 + 子任务协作」的完整 Agent 客户端。
 
 | 维度 | 说明 |
 |------|------|
@@ -53,7 +53,7 @@ docker run -d \
 
 ### 源码构建
 
-ChatUI 支持源码构建（Web SPA 与桌面端安装包）。源码构建面向获得授权的合作伙伴，构建环境要求、路径前缀配置（Web 页面路径、业务 API 与认证 API 前缀）与安装包制作流程以源码仓库内文档为准。
+智能体前端支持源码构建（Web SPA 与桌面端安装包）。源码构建面向获得授权的合作伙伴，构建环境要求、路径前缀配置（Web 页面路径、业务 API 与认证 API 前缀）与安装包制作流程以源码仓库内文档为准。
 
 ## 桌面端
 
@@ -86,31 +86,31 @@ ChatUI 支持源码构建（Web SPA 与桌面端安装包）。源码构建面�
 
 ## 作为 JS SDK 的对话页
 
-JS SDK 的 `agentUrl` 指向的就是 ChatUI 的对话路由：
+JS SDK 的 `agentUrl` 指向的就是智能体前端的对话路由：
 
 ```
 https://your-platform/taiyi/chat/{flowId}
 ```
 
-ChatUI 检测到运行在 SDK iframe 中时，会与 SDK 建立 postMessage 通道（消息源标识：SDK 侧 `taiyiflow-sdk`，ChatUI 侧 `taiyiflow-agent`）：
+智能体前端检测到运行在 SDK iframe 中时，会与 SDK 建立 postMessage 通道（消息源标识：SDK 侧 `taiyiflow-sdk`，智能体前端侧 `taiyiflow-agent`）：
 
 | 消息 | 方向 | 用途 |
 |------|------|------|
-| `agent:ready` | ChatUI → SDK | 智能体就绪，SDK 全量同步工具与技能 |
-| `set:client_mcp_servers` | SDK → ChatUI | 同步宿主页面注册的工具定义 |
-| `set:client_skill_packages` | SDK → ChatUI | 同步宿主注入的技能包 |
-| `set:requested_skill_names` | SDK → ChatUI | 指定服务端技能 |
-| `client_tool` | ChatUI → SDK | 请求宿主执行工具 |
-| `finish:client_tool` | SDK → ChatUI | 回传工具执行结果 |
-| `start_chat` | SDK → ChatUI | 主动发起对话 |
-| `flow_metadata` | ChatUI → SDK | 智能服务元信息（名称等） |
+| `agent:ready` | 智能体前端 → SDK | 智能体就绪，SDK 全量同步工具与技能 |
+| `set:client_mcp_servers` | SDK → 智能体前端 | 同步宿主页面注册的工具定义 |
+| `set:client_skill_packages` | SDK → 智能体前端 | 同步宿主注入的技能包 |
+| `set:requested_skill_names` | SDK → 智能体前端 | 指定服务端技能 |
+| `client_tool` | 智能体前端 → SDK | 请求宿主执行工具 |
+| `finish:client_tool` | SDK → 智能体前端 | 回传工具执行结果 |
+| `start_chat` | SDK → 智能体前端 | 主动发起对话 |
+| `flow_metadata` | 智能体前端 → SDK | 智能服务元信息（名称等） |
 | `ping` / `pong` | 双向 | 心跳保活 |
 
-ChatUI 收到工具定义后，会将其并入对话请求的 `client_mcp_servers` 字段上送后端；收到 `client_tool` 事件时转发给 SDK 执行。完整链路见[客户端工具协议](/integration/client-tool-protocol)。
+智能体前端收到工具定义后，会将其并入对话请求的 `client_mcp_servers` 字段上送后端；收到 `client_tool` 事件时转发给 SDK 执行。完整链路见[客户端工具协议](/integration/client-tool-protocol)。
 
 ## 白标定制扩展点
 
-ChatUI 为 OEM/白标场景预留了完整的定制面：
+智能体前端为 OEM/白标场景预留了完整的定制面：
 
 | 扩展点 | 说明 |
 |--------|------|

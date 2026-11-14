@@ -23,7 +23,7 @@ graph LR
 
 | 来源 | 声明方式 | 说明 |
 |------|----------|------|
-| **客户端技能包** | 请求字段 `client_skill_packages` | 由 JS SDK / ChatUI / CLI 本地提供，随请求上送 |
+| **客户端技能包** | 请求字段 `client_skill_packages` | 由 JS SDK / 智能体前端 / CLI 本地提供，随请求上送 |
 | **服务端技能包** | 请求字段 `requested_skill_names` | 平台上已配置的技能包（数据库 `SkillPackage`），按名称引用 |
 | **内置技能** | 无需声明 | 服务端预置，按 `client_type` 与 `request_type` 自动注入 |
 
@@ -162,13 +162,13 @@ graph TD
 
 :::warning 实践建议
 - 单个技能正文控制在数千字符内，超长内容拆分为多个技能或改为「摘要 + 按需加载」结构
-- 不要把所有技能一次性全量上送；按当前任务场景筛选（ChatUI 通过 @ 技能标签让用户显式选择）
+- 不要把所有技能一次性全量上送；按当前任务场景筛选（智能体前端通过 @ 技能标签让用户显式选择）
 - 技能之间避免内容重复，重复会浪费上下文并可能产生冲突指令
 :::
 
 ## 六、客户端同步机制
 
-JS SDK 与 ChatUI 都实现了技能变更的自动同步：
+JS SDK 与智能体前端都实现了技能变更的自动同步：
 
 | 机制 | 说明 |
 |------|------|
@@ -200,7 +200,7 @@ sdk.getRequestedSkillNames()
 
 相关事件：`skill:registered`、`skill:unregistered`、`skill:requested_names_updated`。
 
-### ChatUI 用法
+### 智能体前端用法
 
 - 技能管理页：`/{flowId}/skills`，支持查看服务端可见技能、本地安装/卸载、版本比对
 - 对话内 **@ 技能**：输入框中通过 @ 标签显式选择本次对话启用的技能

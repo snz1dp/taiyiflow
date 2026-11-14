@@ -22,7 +22,7 @@
 ## 待补充
 
 - [ ] taiyiflow 后端更新记录
-- [ ] taiyiflow-chatui 更新记录
+- [ ] 智能体前端更新记录
 - [ ] taiyiflow-cli 更新记录
 - [ ] taiyiflow-jssdk 更新记录
 - [ ] dashweb 更新记录

@@ -68,7 +68,7 @@ GET /api/v1/config
 | `auto_saving_interval` | integer | 自动保存间隔，单位秒 |
 | `health_check_max_retries` | integer | 前端健康检查最大重试次数 |
 | `max_file_size_upload` | integer | 单文件上传大小限制 |
-| `chatui_sub_head` | string | 聊天界面副标题 |
+| `chatui_sub_head` | string | 智能体前端副标题 |
 | `xeai_user_scope` | string | 当前部署的用户授权范围 |
 | `assits` | object \| null | 智能助手配置快照，具体键值取决于当前部署配置 |
 | `doc_exts` | array[string] \| null | 当前允许上传或导入的文档扩展名列表 |

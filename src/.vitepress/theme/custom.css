@@ -1,12 +1,12 @@
 /**
- * 太乙智启文档站主题色 — 与 taiyiflow-chatui 保持一致
- * 来源: taiyiflow-chatui/src/css/quasar.variables.scss
- *       taiyiflow-chatui/src/css/dark-theme.scss
+ * 太乙智启文档站主题色 — 与智能体前端保持一致
+ * 来源: 智能体前端/src/css/quasar.variables.scss
+ *       智能体前端/src/css/dark-theme.scss
  */
 
 /* ========== 浅色模式 ========== */
 :root {
-  /* 品牌主色 (chatui $primary: #1976d2) */
+  /* 品牌主色 (智能体前端 $primary: #1976d2) */
   --vp-c-brand-1: #1976d2;
   --vp-c-brand-2: #1565c0;
   --vp-c-brand-3: #0d47a1;
@@ -45,19 +45,19 @@
   --vp-button-brand-hover-bg: #1e88e5;
   --vp-button-brand-active-bg: #1565c0;
 
-  /* 深色背景色 (chatui --ty-bg-primary: #222222) */
+  /* 深色背景色 (智能体前端 --ty-bg-primary: #222222) */
   --vp-c-bg: #222222;
   --vp-c-bg-alt: #1d1d1d;
   --vp-c-bg-soft: #303030;
   --vp-c-bg-mute: #303030;
   --vp-c-bg-elv: #303030;
 
-  /* 深色文字 (chatui --ty-text-primary / --ty-text-secondary) */
+  /* 深色文字 (智能体前端 --ty-text-primary / --ty-text-secondary) */
   --vp-c-text-1: #e0e0e0;
   --vp-c-text-2: #a0a0a0;
   --vp-c-text-3: #a0a0a0;
 
-  /* 深色边框 (chatui --ty-border-color: #424242) */
+  /* 深色边框 (智能体前端 --ty-border-color: #424242) */
   --vp-c-divider: #424242;
   --vp-c-gutter: #424242;
 

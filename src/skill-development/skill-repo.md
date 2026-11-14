@@ -41,7 +41,7 @@ taiyiflow-cli skills remove <skill-name>
 ### TUI / 桌面端操作
 
 - CLI TUI：`/skills` 弹窗的"远程仓库"标签页，可浏览并执行安装、更新、删除
-- 桌面端 ChatUI：技能管理面板提供同等能力
+- 桌面端智能体前端：技能管理面板提供同等能力
 
 ### 安装位置（install scope）
 

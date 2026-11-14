@@ -64,7 +64,7 @@ graph TB
 graph TB
     subgraph CUSTOMER["客户内网（完全离线）"]
         BE["太乙智启后端 + 管理后台"]
-        WEB["白标 ChatUI Web"]
+        WEB["白标智能体前端 Web"]
         DESK["白标桌面端"]
         LLM["本地模型 vLLM/LlamaCPP"]
         DB["PostgreSQL / Milvus / Redis"]
