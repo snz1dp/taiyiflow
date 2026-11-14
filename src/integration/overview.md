@@ -2,20 +2,18 @@
 
 > 太乙智启的集成开发文档按 **业务层 → 应用层 → 协议层** 三个维度组织，由浅入深。本篇是总导读，帮助你选择合适的集成路径与阅读顺序。
 
-## 六个核心代码仓库
+## 四个核心代码仓库
 
-太乙智启的客户端与集成能力由六个仓库协同提供：
+太乙智启的客户端与集成能力由四个开放仓库提供：
 
 | 仓库 | 角色 | 面向的集成者 |
 |------|------|-------------|
-| **taiyiflow** | 后端平台：服务编排与运行引擎（FastAPI），提供 REST / SSE / WebSocket 服务端接口 | 后端开发者、任意语言集成者 |
 | **taiyiflow-jssdk** | 前端 JS SDK：在任意 Web 页面嵌入智能体对话窗口（iframe + postMessage） | Web 前端开发者 |
-| **智能体前端** | Vue 3 + Quasar 的完整智能体客户端，同时提供 Web SPA 与 Electron 桌面端，也是 JS SDK 中 iframe 加载的页面 | 二次开发者、白标定制厂商 |
 | **taiyiflow-cli** | Go 终端客户端：TUI、单次任务、本地工具、技能/MCP、定时任务、跨会话记忆与协同 Worker | 终端用户、开发者、运维与自动化工程师 |
 | **taiyiflow-pythonsdk** | Python 服务端 SDK：`asyncio` 多会话、Hook、本地工具、MCP、执行恢复与 `DigitalWorker` | Python 后台、CLI、微服务与常驻 Worker 开发者 |
 | **taiyiflow-javasdk** | Java 服务端 SDK：虚拟线程多会话、Hook、本地工具、MCP、`DigitalWorker` 与 Spring Boot Starter | Java 后台、微服务与数字员工开发者 |
 
-六者关系：
+集成架构：
 
 ```mermaid
 graph LR
