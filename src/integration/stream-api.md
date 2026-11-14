@@ -1,6 +1,6 @@
 # 流式对话 API（SSE）
 
-> 本篇是协议层核心文档：太乙智启对话运行接口的完整契约，基于 SSE（Server-Sent Events）实现流式输出。这是所有集成方式的基石——ChatUI、CLI、JS SDK（间接）最终都通过它或其 WebSocket 等价形式与后端通信。
+> 本篇是协议层核心文档：太乙智启对话运行接口的完整契约，基于 SSE（Server-Sent Events）实现流式输出。这是所有集成方式的基石——智能体前端、CLI、JS SDK（间接）最终都通过它或其 WebSocket 等价形式与后端通信。
 
 ## 运行端点总览
 
@@ -83,6 +83,8 @@ Authorization: Bearer <token>      # 或其他凭据形式，见认证文档
 | `client_mcp_servers` | object/array | 客户端本地 MCP 服务与工具清单，见[客户端工具协议](/integration/client-tool-protocol) |
 | `client_skill_packages` | object/array/string | 客户端技能包，见[技能注入机制](/integration/skill-injection) |
 | `requested_skill_names` | string[] | 指定启用的服务端技能名称 |
+| `agent_app_id` | string | 本轮请求关联的智能体应用 ID 或名称；服务端鉴权后展开应用提示词、技能与 MCP 策略 |
+| `agent_app_owner_id` | string | 使用应用名称标识 `agent_app_id` 时，提供其所属 App 的 UUID 以消除重名歧义 |
 | `client_instructions` | string | 客户端附加指令（上限 32000 字符） |
 | `master_flow_id` | string | 主流程 ID（多智能体协作） |
 | `tweaks` | object | 组件参数运行时调整 |
@@ -219,7 +221,7 @@ while (true) {
 ```
 
 :::tip 浏览器生产实践
-ChatUI 使用 `@microsoft/fetch-event-source` 库消费该接口，它额外处理了页面隐藏、断线重连与空闲超时。自行集成时建议实现：心跳超时检测（>30s 无事件视为异常）、断线后携带原 `session_id` 重试。
+智能体前端使用 `@microsoft/fetch-event-source` 库消费该接口，它额外处理了页面隐藏、断线重连与空闲超时。自行集成时建议实现：心跳超时检测（>30s 无事件视为异常）、断线后携带原 `session_id` 重试。
 :::
 
 ## 协议选择：SSE vs WebSocket

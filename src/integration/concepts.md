@@ -6,7 +6,10 @@
 
 ```mermaid
 graph TD
-    APP["App 智能应用<br/>（租户隔离单元）"] --> FLOW["Flow 智能服务<br/>（可运行的智能体/流程）"]
+    APP["App 应用容器<br/>（资源归属与权限边界）"] --> FLOW["Flow 智能服务<br/>（可运行的智能体/流程）"]
+    APP --> AGENTAPP["AgentApp 智能体应用<br/>（场景能力组合）"]
+    AGENTAPP -. "可选绑定" .-> FLOW
+    AGENTAPP -. "能力附着" .-> SESSION
     FLOW --> SESSION["Session 会话<br/>（多轮对话上下文）"]
     SESSION --> RUN["Run 运行<br/>（一次请求执行链路）"]
     RUN --> MESSAGE["Message 消息"]
@@ -58,6 +61,20 @@ App 通过 `user_scope` 控制可见范围：
 - `GET /api/v1/run/{flow_id_or_name}/metadata` 可查询服务元信息
 :::
 
+## 智能体应用（AgentApp）：场景能力组合
+
+**智能体应用是位于客户端与既有平台资源之上的应用编排层**。它将插件集合、应用提示词、技能包和 MCP 启停策略组合成可安装、可切换的场景化工作台，并可选绑定一个 Flow。
+
+它不会取代 App 或 Flow：
+
+- **App** 仍负责资源归属、访问授权与租户隔离
+- **Flow** 仍是后端智能服务的运行对象
+- **智能体应用** 负责决定某个使用场景需要呈现哪些客户端入口、注入哪些规则、启用哪些技能与工具
+
+激活服务端应用后，后续对话请求可携带 `agent_app_id`。服务端每次重新鉴权并展开应用声明：应用提示词进入系统提示词，技能名合并到 `requested_skill_names`，MCP 策略过滤可用工具；客户端同步注册插件界面贡献并过滤本地工具。
+
+本地开发应用不携带服务端 `agent_app_id`，其应用提示词通过 `client_instructions` 供应，本地插件与工具由桌面客户端加载。完整用户视角说明见[智能体应用](/user-guide/agent-apps)。
+
 ## 会话（Session）与运行（Run）
 
 ### Session：多轮对话的上下文容器
@@ -98,7 +115,7 @@ App 通过 `user_scope` 控制可见范围：
 - 三种来源：
   1. **内置技能**：服务端预置（如 echarts、mermaid），按客户端类型自动注入
   2. **数据库技能包**：管理端上传的 `SkillPackage`，按 app/flow/system 三级作用域授权
-  3. **客户端技能包**：随请求上送的 `client_skill_packages`，由 JS SDK / ChatUI / CLI 本地提供
+  3. **客户端技能包**：随请求上送的 `client_skill_packages`，由 JS SDK / 智能体前端 / CLI 本地提供
 - 支持**渐进式披露**：先注入技能摘要，AI 需要时再通过 skill 工具加载全文，避免提示词过长。
 
 详见[技能注入机制](/integration/skill-injection)与[技能开发](/skill-development/skill-basics)。
@@ -123,8 +140,8 @@ App 通过 `user_scope` 控制可见范围：
 
 | client_type | 形态 | 说明 |
 |-------------|------|------|
-| `web` | 浏览器 | ChatUI Web 版、JS SDK 嵌入页 |
-| `desktop` | 桌面端 | ChatUI 桌面版，具备完整本地工具能力 |
+| `web` | 浏览器 | 智能体前端 Web 版、JS SDK 嵌入页 |
+| `desktop` | 桌面端 | 智能体前端桌面版，具备完整本地工具能力 |
 | `cli` | 命令行 | taiyiflow-cli |
 | `device` | 硬件设备 | 语音终端等受限设备 |
 
@@ -152,6 +169,7 @@ App 通过 `user_scope` 控制可见范围：
 | 概念 | 请求字段 |
 |------|----------|
 | 智能服务 | URL 路径 `{flow_id_or_name}`、`master_flow_id` |
+| 智能体应用 | `agent_app_id`、`agent_app_owner_id` |
 | 会话 | `session_id`、`group_id` |
 | 运行 | `run_id` |
 | 消息 | `message_id`、`input_value`、`input_files` |

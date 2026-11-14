@@ -15,9 +15,10 @@ graph TB
     subgraph 用户接入层
         A["桌面客户端"]
         B["Web 对话界面"]
-        C["CLI 终端工具"]
+        C["CLI 终端 / 协同 Worker"]
         D["JS SDK 嵌入"]
-        E["REST / WebSocket API"]
+        E["REST / SSE / WebSocket API"]
+        U["Python / Java SDK"]
     end
 
     subgraph 后端服务层
@@ -47,7 +48,7 @@ graph TB
         T["Celery Worker"]
     end
 
-    A & B & C & D & E --> F
+    A & B & C & D & E & U --> F
     F --> G
     G --> H
     H --> I
@@ -70,11 +71,13 @@ graph TB
 |------|--------|------|----------|
 | **后端服务** | Python 3.12 / FastAPI | 核心引擎：对话、编排、检索、工具调用 | 单机或 K8s 集群 |
 | **管理后台** | Vue 3 + Quasar 2 | 可视化流程设计器、用户/模型/知识库管理 | 静态资源，Nginx 托管 |
-| **对话前端** | Vue 3 + Quasar 2 | 员工日常对话入口（Web 版） | 静态资源，Nginx 托管 |
-| **桌面客户端** | 桌面端应用 | 本地文件操作、浏览器自动化、语音交互 | 用户本机安装 |
-| **CLI 工具** | Go | 终端智能体、脚本集成、CI/CD 场景 | 用户本机安装 |
+| **智能体前端** | Vue 3 + Quasar 2 | 员工日常对话入口（Web 版） | 静态资源，Nginx 托管 |
+| **桌面客户端** | Electron + Vue 3 + Quasar 2 | 智能体应用与插件宿主、本地文件操作、浏览器自动化、语音交互 | 用户本机安装 |
+| **CLI 工具** | Go + Bubble Tea | 终端任务、本地工具、技能/MCP、定时任务与协同 Worker | 用户本机或常驻开发机 |
 | **工作节点** | Python / Celery | 长时间耗时任务（文档解析、批量处理） | 独立部署，可水平扩展 |
 | **JS SDK** | TypeScript | 将对话能力嵌入第三方 Web 系统 | 由集成方引入 |
+| **Python SDK** | Python 3.11+ / asyncio | 后台多会话、工具与 MCP、执行恢复、数字员工 | 集成方后台或 Worker 进程 |
+| **Java SDK** | Java 21+ 运行时 / 虚拟线程 | 后台多会话、工具与 MCP、数字员工、Spring Boot 集成 | 集成方后台或 Worker 进程 |
 
 ## 后端核心模块
 
@@ -90,6 +93,7 @@ graph TB
 | **RAG 管线** | 文档加载 → 分片 → 向量化 → 检索 → 重排序 → 注入上下文 |
 | **MCP 工具服务** | 实现 Model Context Protocol，让智能体调用外部工具 |
 | **技能系统** | SKILL.md 解析、技能注入、技能仓库管理 |
+| **智能体应用服务** | 应用声明、版本与安装记录、访问授权，以及提示词、技能和 MCP 策略展开 |
 | **定时任务** | Cron / 间隔 / 一次性任务调度，支持独立会话执行 |
 | **语音服务** | ASR 语音识别 + TTS 语音合成，支持实时对话 |
 | **认证与鉴权** | 用户认证、API Key 管理、多租户隔离 |
@@ -193,7 +197,7 @@ graph LR
 
 | 组件 | 最低配置 |
 |------|----------|
-| 后端服务 + 管理后台 + 对话前端 | 4C 8G |
+| 后端服务 + 管理后台 + 智能体前端 | 4C 8G |
 | 关系数据库（PostgreSQL） | 同上或独立 2C 4G |
 | 向量数据库（Milvus Lite） | 同上 |
 | Redis | 同上 |
@@ -227,9 +231,10 @@ graph LR
 | 任务队列 | Celery + Redis |
 | 数据库迁移 | Alembic + SQLAlchemy |
 | 管理前端 | Vue 3 + Quasar 2 |
-| 对话前端 | Vue 3 + Quasar 2 |
-| 桌面客户端 | 桌面端应用 |
-| CLI | Go |
+| 智能体前端 | Vue 3 + Quasar 2 |
+| 桌面客户端 | Electron + Vue 3 + Quasar 2 |
+| CLI | Go + Bubble Tea |
+| 服务端 SDK | Python 3.11+ / Java 21+ 运行时 |
 | 向量数据库 | Milvus（默认） |
 | 关系数据库 | PostgreSQL |
 | 缓存/消息 | Redis |

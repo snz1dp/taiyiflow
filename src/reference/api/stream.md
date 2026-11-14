@@ -26,6 +26,8 @@ POST /api/v1/run/{flow_id_or_name}/stream
 | `mcp_tools` | array | 兼容旧字段，仅用于平滑迁移；新接入统一使用 `available_tools` |
 | `client_mcp_servers` | array | 客户端上报的本地 MCP 服务与工具清单 |
 | `client_skill_packages` | array | 客户端上报的技能包内容，仅用于技能文本/提示注入，不参与客户端工具绑定 |
+| `agent_app_id` | string | 本轮关联的智能体应用 ID 或名称，服务端鉴权后展开应用声明 |
+| `agent_app_owner_id` | string | 以名称指定智能体应用时，提供所属 App 的 UUID 以消除重名歧义 |
 | `request_type` | string | `ask` / `agent` / `plan` |
 | `runtime_strategy` | string | `default` / `hermes`，不传时按 `request_type` 推导 |
 
