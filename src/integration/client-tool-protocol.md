@@ -256,6 +256,7 @@ sequenceDiagram
 | `suspend.result.result_token` | ❌ | 回填密钥，由工具提供方自行生成；平台只保存 sha256，**落库与事件前剥离明文**，外部系统凭 `correlation_id + token` 回填 |
 | `suspend.result.approvers` | ❌ | 审批人用户 ID 数组，可多人；缺省仅会话所有者可处理。声明了多人会签（`approval` 为 `all` / `quorum`）时**只有**声明的审批人可投票 |
 | `suspend.result.approval` | ❌ | 会签规则：`"any"`（缺省，任一审批人处理即生效）、`"all"`（全部通过）、`{"mode":"quorum","min":2,"reject_min":1}`（至少 `min` 人通过；`reject_min` 人驳回即驳回，缺省 1）。`min` 不得超过审批人数；不合法时客户端回调返回 400 `invalid_approval_rule`，内置插件 / 远程 MCP 降级为 `any` 并记告警 |
+| `suspend.result.notify` | ❌ | 布尔，缺省 `true`。传 `false` 为**完全静默**：平台不发挂起通知、会签待投提醒与结案通知，由工具提供方用自己的渠道提醒；调用仍出现在「待我审批」列表，回填能力不变。只有布尔 `false` 生效，其他取值按 `true` 处理 |
 | `suspend.result.deadline` | ❌ | 等同 `suspend.deadline`，显式 `suspend.deadline` 优先 |
 | `suspend.response` | ❌ | 给人看的挂起说明，作为审批通知摘要 |
 | `suspend.deadline` | ❌ | 截止时间；到期由服务端自动回填失败「审批超时，工具调用已按失败结束」 |
@@ -263,7 +264,13 @@ sequenceDiagram
 服务端响应：
 
 ```json
-{ "code": 0, "message": "回调处理成功", "suspend": { "correlation_id": "9f1c…", "deadline": "2026-12-01T00:00:00+00:00" } }
+{ "code": 0, "message": "回调处理成功", "suspend": { "correlation_id": "9f1c…", "deadline": "2026-12-01T00:00:00+00:00", "notify": true } }
+```
+
+`notify: false` 时应答额外带 `todo_url`（平台审批页深链，调用方可放进自己的通知）；后端未配置 `tool_approval_page_url` 时为 `null`：
+
+```json
+{ "code": 0, "message": "回调处理成功", "suspend": { "correlation_id": "9f1c…", "deadline": null, "notify": false, "todo_url": "https://host/electron/#/tool-approval/run-1/call-1" } }
 ```
 
 约束：
@@ -271,7 +278,7 @@ sequenceDiagram
 - 仅接受状态为 `dispatching` / `waiting_result` 的记录；已成功、失败、超时、取消的记录回调 `suspend` 返回 400
 - 同一记录重复回调 `suspend` 幂等返回 200；携带不同的 `correlation_id` 返回 400
 - 挂起不要求流式请求之外的任何协商；**非流式请求不支持挂起**，服务端会将其转为错误结果
-- 冻结时向**会话所有者 ∪ 声明审批人**各推送一条 `tool_approval` 通知，桌面端可据此弹出审批窗
+- 冻结时向**会话所有者 ∪ 声明审批人**各推送一条 `tool_approval` 通知，桌面端可据此弹出审批窗；`notify: false` 时静默，应答回显 `notify` 供调用方核对
 - 多人会签（`all` / `quorum`）的调用须经 5.5 的投票端点逐人投票；三入口直接回填返回 409 `approval_vote_required`，超时对账除外
 
 ### 5.2 回填最终结果（三入口同态）

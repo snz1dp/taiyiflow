@@ -160,6 +160,7 @@ taiyiflow-cli config unset <key>
 | `mcp_session_cleanup_interval` | int | `120` | 空闲会话清理任务间隔（秒） |
 | `mcp_resource_url_prefix` | str | `upload://` | MCP 资源 URL 前缀 |
 | `mcp_default_tools` | list[str] | `["inline"]` | MCP 工具默认作用域 |
+| `tool_approval_page_url` | str | 空 | 挂起审批页深链模板，须含 `{run_id}` 与 `{call_id}` 占位，如 `https://host/electron/#/tool-approval/{run_id}/{call_id}`；仅 `notify: false` 的静默挂起在回调应答中回传为 `todo_url`，为空则返回 `null` |
 
 ### 语音链路 Provider
 
