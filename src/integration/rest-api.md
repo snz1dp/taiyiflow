@@ -41,7 +41,21 @@ Authorization: Bearer <token>
 | GET | `/run/{flow_id_or_name}` | 简化运行（query 传参） |
 | WS | `/run/{flow_id_or_name}/websocket` | WebSocket 流式运行 → [详细文档](/integration/websocket-api) |
 | GET | `/run/{flow_id_or_name}/metadata` | 智能服务元信息 |
-| POST | `/agents/client/call/result` | 客户端工具结果回调 → [详细文档](/integration/client-tool-protocol) |
+| POST | `/agents/client/call/result` | 客户端工具结果回调（含 SUSPEND 挂起与挂起后回填）→ [详细文档](/integration/client-tool-protocol) |
+
+### 挂起工具结果回填
+
+工具以 SUSPEND 挂起后，最终结果可从审批页面或外部系统回填；三个入口共用同一请求形状，详见[客户端工具协议 · 挂起与回填](/integration/client-tool-protocol)。
+
+| 方法 | 路径 | 说明 |
+|------|------|------|------|
+| POST | `/run/sessions/{session_id}/tool-results` | 回填最终结果（登录态；须为会话所有者或声明的审批人） |
+| GET | `/run/tool-calls/waiting` | 当前用户待处理的挂起调用，`limit ≤ 200` / `offset` |
+| GET | `/run/tool-calls/{run_id}/{call_id}` | 挂起调用详情（含会签规则 `approval` 与计票 `tally`） |
+| POST | `/run/tool-calls/{run_id}/{call_id}/decisions` | 多人会签投票：`decision` 为 `approve` / `reject`，驳回须带 `comment`；仅声明的审批人可投 |
+| POST | `/external/agent-loop/tool-results` | 外部系统回填：服务账号 `x-app-id` 或请求头 `X-Taiyi-Result-Token`，按 `correlation_id` 定位 |
+
+回填失败时 `detail` 为 `{ code, message }`，`code` 取值：`run_id_required`、`call_id_required`、`result_token_invalid`、`tool_call_forbidden`、`tool_call_not_found`、`tool_call_not_suspended`、`suspend_correlation_ambiguous`、`approval_vote_required`（多人会签须经投票端点）、`agent_loop_not_waiting`、`agent_loop_submit_rejected`；`submission_id` 最多 64 字符，超长返回 422。投票端点另有 `approval_invalid_decision`、`approval_reject_comment_required`（400）、`approval_not_approver`（403）、`approval_already_voted`（409）。
 
 ### 编排构建执行（管理端调试）
 
@@ -279,10 +293,10 @@ Authorization: Bearer <token>
 | 状态码 | 含义 | 常见原因 |
 |--------|------|----------|
 | 400 | 请求错误 | 参数缺失/格式错误、`flow_id` 不存在 |
-| 401 | 未认证 | 凭据缺失或过期 |
-| 403 | 无权限 | 用户无权访问该 Flow 所属 App、角色不足 |
+| 401 | 未认证 | 凭据缺失或过期、回填令牌 `X-Taiyi-Result-Token` 无效 |
+| 403 | 无权限 | 用户无权访问该 Flow 所属 App、角色不足、非会话所有者/审批人 |
 | 404 | 资源不存在 | 会话/技能/任务 ID 无效 |
-| 409 | 冲突 | 会话正在执行中 |
+| 409 | 冲突 | 会话正在执行中、挂起回填目标状态不符或幂等冲突 |
 | 422 | 参数校验失败 | 请求体不符合 Schema |
 | 500 | 服务端错误 | 查看服务端日志 |
 

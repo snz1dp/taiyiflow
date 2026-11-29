@@ -86,6 +86,30 @@ app.listen(8080)
 `description` 是 AI 决定是否调用工具的唯一依据。写清"做什么 + 什么时候用 + 参数含义"，比堆砌实现细节更有效。模糊的描述会导致误调用或漏调用。
 :::
 
+#### 返回挂起：等待人工审批
+
+MCP 工具的结果若是 `{"action": "suspend", ...}` 结构（放在 `structuredContent`，或 `content` 文本里的 JSON），Agent 会立即冻结等待最终结果，而不是把这次调用当作完成。适合「提交审批单 → 等审核 → 回填结论」这类跨系统流程：
+
+```python
+import secrets
+
+@mcp.tool()
+def submit_approval(ticket: str) -> dict:
+    """提交工单审批。需要人工审核时使用。"""
+    return {
+        "action": "suspend",
+        "response": "工单已提交，等待审批",
+        "result": {
+            "ticket": ticket,
+            "approvers": ["u-alice", "u-bob"],  # 审批人，可多人；缺省仅会话所有者
+            "approval": "all",                   # 会签：any（缺省）/ all / {"mode":"quorum","min":2}
+            "result_token": secrets.token_hex(16)  # 交给外部系统的回填密钥，平台只存哈希
+        }
+    }
+```
+
+`result.approval` 为 `all` / `quorum` 时须全部审批人（或达到 `min` 人）通过才继续，审批人经投票端点表态；规则不合法时降级为 `any` 并记告警。`result.correlation_id` 缺省由服务端生成；`result.deadline`（ISO 时间）到期后服务端自动按失败回填。审核完成后由审批页面或外部系统回填，详见[客户端工具协议 · 挂起与回填](/integration/client-tool-protocol)。
+
 ### 2. 注册到客户端
 
 #### 方式 A：CLI 命令注册（持久化）

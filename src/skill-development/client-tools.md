@@ -63,6 +63,34 @@ await callbackResult(toolCall, result)
 }
 ```
 
+## 长耗时与人工审批：返回挂起
+
+工具需要等待人工审核或外部系统、无法在超时内出结果时，不要阻塞等待，立即回调 `suspend` 让 Agent 冻结：
+
+```javascript
+await callbackResult(toolCall, null, {
+  suspend: {
+    result: {
+      ticket: 'T-1001',
+      approvers: ['u-alice'],          // 审批人，可多人
+      result_token: crypto.randomUUID() // 交给外部系统的回填密钥，自己留好
+    },
+    response: '工单已提交，等待审批',
+    deadline: '2026-12-01T08:00:00+08:00'
+  }
+})
+// 响应 suspend.correlation_id：外部系统凭 correlation_id + result_token 回填
+```
+
+审核完成后，由客户端、审批页面或外部系统任一入口回填最终结果，原终端自动续写：
+
+```javascript
+await callbackResult({ ...toolCall.context, call_id: toolCall.function.id },
+  { approved: true })   // 记录为 waiting 时不再传 suspend，视为最终结果
+```
+
+协议细节（字段、截止时间、幂等、错误码）见[客户端工具协议 · 挂起与回填](/integration/client-tool-protocol)。
+
 ## 安全考虑
 
 :::warning
