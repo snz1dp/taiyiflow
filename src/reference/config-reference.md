@@ -185,7 +185,7 @@ taiyiflow-cli config unset <key>
 | `remove_api_keys` | bool | `false` | 是否在日志和错误消息中移除 API 密钥 |
 | `markdowns` | dict | `{}` | 内置 Markdown 文档内容 |
 
-功能开关类环境变量使用独立前缀 `TAIYIFLOW_FEATURE_`；认证相关配置使用 `TAIYIFLOW_` 前缀下的 auth 设置组。
+功能开关类环境变量使用独立前缀 `TAIYIFLOW_FEATURE_`；认证相关配置使用 `TAIYIFLOW_` 前缀下的 auth 设置组。例如 `TAIYIFLOW_FEATURE_AGENT_PRINCIPALS=true` 用于开启协同主体能力，详见[人机协同概览](/user-guide/collaboration/)。
 
 ## 运行时公共配置快照
 

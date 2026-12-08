@@ -63,6 +63,9 @@
 - 请求模式（ask / plan / agent）
 - 文件写入审查策略
 - 外部资源访问策略
+- 协同与通知：查看自己的协同主体与在线状态，设置各终端的通知策略，签发和重置后台数字助理的接入凭证
+
+协同相关概念与操作见[人机协同概览](/user-guide/collaboration/)与[协同主体的管理与使用](/user-guide/collaboration/manage-principals)。
 
 ## 快捷键
 

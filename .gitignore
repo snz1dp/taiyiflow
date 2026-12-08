@@ -5,3 +5,4 @@ out/
 .DS_Store
 .snz1dp/
 promo_video/
+.vitepress/

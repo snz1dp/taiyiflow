@@ -123,8 +123,8 @@ curl -N -X POST "http://localhost:7860/api/v1/run/my-flow/stream" \
 | 能否贴牌？ | 支持白标定制，替换品牌元素 | [白标定制](/vendor-guide/white-label) |
 | 多租户怎么隔离？ | 支持数据/配额/品牌三层隔离 | [多租户架构](/vendor-guide/multi-tenancy) |
 | 如何计费？ | 支持按调用量/席位/时间多种模型 | [计费与配额](/vendor-guide/billing-and-quota) |
-| 客户数据在哪？ | 私有化部署，数据在客户环境 | [安全说明](/admin-guide/security) |
-| 能否离线交付？ | 支持完全离线部署 | [离线部署](/admin-guide/deployment/air-gap-deploy) |
+| 客户数据在哪？ | 私有化部署，数据在客户环境 | [数据安全设计](/vendor-guide/product-building#数据安全设计) |
+| 能否离线交付？ | 支持完全离线部署 | [离线部署要点](/vendor-guide/oem-distribution#离线部署要点) |
 
 ## ✅ 里程碑达成
 

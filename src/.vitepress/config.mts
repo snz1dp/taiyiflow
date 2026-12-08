@@ -128,6 +128,16 @@ const baseConfig = defineConfig({
           ]
         },
         {
+          text: '人机协同',
+          items: [
+            { text: '人机协同概览', link: '/user-guide/collaboration/' },
+            { text: '协同主体的定义', link: '/user-guide/collaboration/principles' },
+            { text: '协同方式与协同规则', link: '/user-guide/collaboration/collaboration-rules' },
+            { text: '联系策略与通知策略', link: '/user-guide/collaboration/contact-policy' },
+            { text: '协同主体的管理与使用', link: '/user-guide/collaboration/manage-principals' }
+          ]
+        },
+        {
           text: '效率与帮助',
           items: [
             { text: '使用技巧', link: '/user-guide/tips-and-tricks' },
