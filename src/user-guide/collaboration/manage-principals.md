@@ -96,6 +96,53 @@
 助理的接入凭证已签发，并且助理进程至少接入过平台一次。否则派发待办时会提示「该主体尚未接入」。
 :::
 
+## 使用 Java SDK 运行后台数字助理或智能体机器人
+
+除 CLI 外，也可以使用 Java SDK 的 `DigitalWorker` 构建后台数字助理或智能体机器人的驻留进程，适合需要与 Java 后台服务深度集成的场景。
+
+### 认证与凭证配置
+
+Java SDK 支持多种认证形态，与协同主体的对应关系如下：
+
+| 认证形态 | 对应主体类型 | 说明 |
+|----------|-------------|------|
+| API Key / JWT | 智能体机器人（`agentbot`） | 使用服务账号凭证，默认以 `agentbot` 身份上线 |
+| persistentToken + deviceId | 人的桌面助理（`desktop`） | 人类用户凭证，默认以人类默认主体上线 |
+| API Key / JWT + tyac- 凭证 | 后台数字助理（`assistant`）或智能体机器人 | 叠加主体凭证，以指定主体身份上线 |
+
+:::tip tyac- 接入凭证（双凭证层）
+tyac- 凭证不是独立的认证形态，而是叠加在网关凭证之上的静态主体凭证。它通过独立请求头 `X-Taiyi-Principal-Credential` 传输，后端以该凭证裁决主体身份。凭证只能经环境变量或加密密钥存储注入，不得写入配置文件明文。
+:::
+
+### 基本配置示例
+
+```yaml
+# worker.yml
+auth:
+  # 网关凭证的环境变量名（API Key 或 JWT）
+  token-secret: TAIYIFLOW_API_KEY
+  # tyac- 主体凭证的环境变量名（可选，用于以 assistant/agentbot 主体身份上线）
+  principal-credential-secret: TAIYIFLOW_PRINCIPAL_CREDENTIAL
+
+identity:
+  # 可选：显式指定会话归属主体，缺省按认证形态自动取 ready 确认值
+  # principal-id: "p-xxxx"
+```
+
+### 凭证重置与踢线
+
+当管理员或本人重置接入凭证后：
+
+- 旧凭证立即失效，使用旧凭证的连接会被服务端主动断开（踢线）；
+- SDK 检测到凭证踢线后**不会自动重连**（凭证重置是管理操作，重连风暴无意义）；
+- 需要使用新凭证重新部署或重启进程。
+
+### 待办任务接收
+
+以 `assistant` 或 `agentbot` 主体身份上线的 worker 可以接收并执行平台派发的待办任务（`task_kind=todo`）。待办与协同任务同构，走同一执行链，支持 taskId 幂等、取消、暂停和断连恢复。
+
+详细的 Java SDK 协同能力说明见 [Java SDK 文档](https://snz1dp.github.io/taiyiflow-javasdk/) 中的「数字员工」与「协同」章节。
+
 ## 常见问题
 
 ### 管理后台看不到「协同主体管理」

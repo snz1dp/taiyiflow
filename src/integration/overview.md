@@ -91,6 +91,10 @@ graph LR
 
 只需要主动对话时使用 `TaiyiAgent`；需要平台反向下发任务时，再启用协同连接或使用 `DigitalWorker`。本地工具、Shell、浏览器等高权限能力默认应按最小权限显式开启。
 
+:::tip 协同主体与 SDK 的关系
+Java SDK 的 `DigitalWorker` 可以以**后台数字助理**（`assistant`）或**智能体机器人**（`agentbot`）的协同主体身份上线，接收平台派发的待办任务、发送通知、读写通知策略。主体身份由接入凭证决定：API Key / JWT 默认以 `agentbot` 上线，叠加 tyac- 主体凭证可以 `assistant` 或 `agentbot` 身份上线。详见[协同主体的定义](/user-guide/collaboration/principles)与[协同主体的管理与使用](/user-guide/collaboration/manage-principals)。
+:::
+
 ### 场景三：终端任务、研发排障与本地自动化
 
 推荐 **taiyiflow-cli**。它适合直接在当前项目中读写文件、搜索代码、执行受控命令，也可通过浏览器扩展、MCP、定时任务和协同 Worker 扩展自动化能力：

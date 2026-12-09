@@ -102,3 +102,4 @@ AI 可以发起、转达、提醒审批，但不能代替人做决定：
 - [协同方式与协同规则](/user-guide/collaboration/collaboration-rules) — 谁能给谁发什么
 - [联系策略与通知策略](/user-guide/collaboration/contact-policy) — 如何配置谁能联系、何时送达
 - [协同主体的管理与使用](/user-guide/collaboration/manage-principals) — 管理后台、桌面客户端与助理进程的操作入口
+- [集成方式总览](/integration/overview) — Java SDK / Python SDK / CLI 的集成路径与协同主体关系
