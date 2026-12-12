@@ -12,14 +12,15 @@
 
 ## 官方 SDK 快速开始
 
-Web 页面嵌入请使用 [JS SDK](/integration/jssdk)；Python / Java 后台、命令行程序、微服务或数字员工请使用对应服务端 SDK。SDK 直接连接后端，不依赖智能体前端。
+Web 页面嵌入请使用 [JS SDK](/integration/jssdk)；Python / Java / Node.js 后台、命令行程序、微服务或数字员工请使用对应服务端 SDK。SDK 直接连接后端，不依赖智能体前端。
 
-如果你要直接使用终端客户端，而不是开发 Python / Java 程序，请转到 [CLI 使用指南](/user-guide/cli-guide)或 [CLI 完整手册](https://snz1dp.github.io/taiyiflow-cli/)。
+如果你要直接使用终端客户端，而不是编写服务端程序，请转到 [CLI 使用指南](/user-guide/cli-guide)或 [CLI 完整手册](https://snz1dp.github.io/taiyiflow-cli/)。
 
 | SDK | 运行环境 | 适用场景 | 完整文档 |
 |-----|----------|----------|----------|
 | Python SDK | Python 3.11+ | `asyncio` 多会话、异步事件流、Hook、工具/MCP、Worker CLI | [Python SDK 外部文档](https://snz1dp.github.io/taiyiflow-pythonsdk/) |
 | Java SDK | Java 21+ 运行时 | 虚拟线程多会话、Hook、工具/MCP、DigitalWorker、Spring Boot | [Java SDK 外部文档](https://snz1dp.github.io/taiyiflow-javasdk/) |
+| Node SDK（预览） | Node.js 22+ | 流式对话、多会话、工具/MCP、数字员工；尚未在真实平台完成联调 | [Node SDK 外部文档](https://snz1dp.github.io/taiyiflow-nodesdk/) |
 
 :::warning 版本与安全
 SDK 的安装方式、当前版本和真实平台验收状态以外部文档为准。API Key 通过环境变量注入；本地工具、Shell、MCP 和浏览器能力应按最小权限显式开启。

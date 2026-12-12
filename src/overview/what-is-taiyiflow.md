@@ -78,6 +78,7 @@
 | **JS SDK** | 把 AI 对话嵌入你现有的 Web 系统 | 业务开发者 |
 | **[Python SDK](https://snz1dp.github.io/taiyiflow-pythonsdk/)** | 在 Python 后台驱动多会话、工具与数字员工 | Python 开发者 |
 | **[Java SDK](https://snz1dp.github.io/taiyiflow-javasdk/)** | 在 Java 后台、Spring Boot 中集成智能体与数字员工 | Java 开发者 |
+| **[Node SDK](https://snz1dp.github.io/taiyiflow-nodesdk/)（预览）** | 在 Node.js 后台集成智能体与数字员工 | Node.js 开发者 |
 
 ## 核心能力一览
 

@@ -228,7 +228,7 @@ taiyiflow-cli memory list limit=20
 taiyiflow-cli memory trigger hours=6 sessions=3 execute=off
 ```
 
-定时任务由服务端调度，到点后向关联客户端发起执行；客户端需要保持在线或由 Worker 常驻接收。
+定时任务由服务端调度，到点后向关联客户端发起执行。客户端在线时立即执行；客户端离线时，本次执行进入排队，客户端在 1 小时内上线就会补投执行，超过 1 小时仍未上线，或同一任务已经触发了新一轮，这一条执行记录标记为失败并注明原因。长时间离线时可由 Worker 常驻接收。
 
 ## 协同 Worker 与守护进程
 

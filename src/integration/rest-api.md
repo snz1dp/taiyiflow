@@ -41,7 +41,8 @@ Authorization: Bearer <token>
 | GET | `/run/{flow_id_or_name}` | 简化运行（query 传参） |
 | WS | `/run/{flow_id_or_name}/websocket` | WebSocket 流式运行 → [详细文档](/integration/websocket-api) |
 | GET | `/run/{flow_id_or_name}/metadata` | 智能服务元信息 |
-| POST | `/agents/client/call/result` | 客户端工具结果回调（含 SUSPEND 挂起与挂起后回填）→ [详细文档](/integration/client-tool-protocol) |
+| GET | `/agents/client/call/result` | 客户端工具结果回调（含 SUSPEND 挂起与挂起后回填）→ [详细文档](/integration/client-tool-protocol) |
+| POST | `/run/checkpoints/{checkpoint_id}/resume-notification-ack` | 确认当前终端已处理智能体循环的恢复通知，仅发起恢复的终端可确认 |
 
 ### 挂起工具结果回填
 
@@ -197,7 +198,9 @@ Authorization: Bearer <token>
 | GET | `/agents/client/websocket/alived` | 协同通道探活 |
 | POST | `/agents/client/primary-dispatch` | 转发主任务到在线客户端 |
 | GET | `/agents/client/online-desktops` | 查询在线桌面端 |
-| — | `/agents/client/schedules` | 客户端定时任务 CRUD、启停、执行记录、结果上报 |
+| GET | `/agents/client/collaborations/reconnect` | 查询终端重连后仍需处理的未终态协同任务 |
+| POST | `/agents/client/collaborations/{task_id}/feedback` | 回报协同任务的执行状态、结果或错误，状态或版本冲突返回 `409` |
+| — | `/agents/client/schedules` | 客户端定时任务 CRUD、启停、执行记录、结果上报 → [接口参考](/reference/api/client-schedules) |
 | — | `/agents/client/collaborations` | 协同任务 CRUD |
 | POST | `/agents/client/check-update` | 检查客户端更新 |
 | GET | `/agents/client/releases/{download_token}/download` | 下载安装包 |
@@ -205,6 +208,41 @@ Authorization: Bearer <token>
 | — | `/client-schedule-manager`、`/client-collaboration-manager`、`/client-release-manager` | 管理端视角的调度/协同/发布管理 |
 
 → [WebSocket 接口](/integration/websocket-api)
+
+### 通知（`/client/notifications`）
+
+| 方法 | 路径 | 说明 |
+|------|------|------|
+| GET | `/client/notifications/recent` | 当前用户的通知列表，按页签筛选 |
+| GET | `/client/notifications/counts` | 各页签的数量 |
+| POST | `/client/notifications/{notification_id}/read` | 标记单条通知已读 |
+| POST | `/client/notifications/batch-read` | 批量标记已读，单次最多 200 条，并同步到其他终端 |
+| POST | `/client/notifications/deliveries/{delivery_id}/ack` | 通知送达回执 |
+| POST | `/client/notifications/deliveries/{delivery_id}/reminder-action` | 处理提醒类通知：`ack` / `snooze` / `complete` |
+
+### 协同主体（功能开关 `agent_principals`）
+
+以下接口在服务端开启功能开关 `agent_principals` 后可用，关闭时返回 `403`。
+
+| 方法 | 路径 | 说明 |
+|------|------|------|
+| GET | `/agents/client/principals` | 我的主体列表：我的桌面主体、后台数字助理，以及可以联系的智能体机器人 |
+| GET/PUT | `/agents/client/principals/{principal_id}/notification-policy` | 查询 / 更新通知策略 |
+| POST | `/agents/client/principals/todos` | 派发待办，可带附件 → [派发待办与发送通知](/user-guide/collaboration/dispatch-tasks) |
+| POST | `/agents/client/principals/notices` | 发送通知 |
+| GET | `/agents/client/principals/{principal_id}/credential` | 我的助理凭证状态 |
+| POST | `/agents/client/principals/{principal_id}/credential` | 签发我的助理凭证 |
+| POST | `/agents/client/principals/{principal_id}/credential/reset` | 重置我的助理凭证 |
+| — | `/agent-principals` | 管理端：协同主体的增删改查、联系策略、通知策略、凭证签发与重置 |
+
+### 后台介入事项（`/agents/client/attention`）
+
+| 方法 | 路径 | 说明 |
+|------|------|------|
+| POST | `/agents/client/attention` | 上报一条后台介入事项，写入本人的通知中心 |
+| POST | `/agents/client/attention/{id}/resolve` | 介入事项处理结束后结案 |
+
+→ [后台介入事项](/user-guide/collaboration/attention)
 
 ---
 

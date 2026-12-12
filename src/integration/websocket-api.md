@@ -227,7 +227,15 @@ WS /api/v1/agents/client/websocket
 | `task.status` | 客户端 → 服务端 | 任务执行状态上报 |
 | `task.result` | 客户端 → 服务端 | 任务执行结果 |
 | `task.error` | 客户端 → 服务端 | 任务执行错误 |
+| `task.cancel` | 服务端 → 客户端 | 取消已下发的任务 |
 | `tasks.fetch_recent` / `tasks.recent` | 双向 | 拉取近期任务 |
+| `schedule_task.dispatch` / `schedule_task.cancel` | 服务端 → 客户端 | 下发定时任务的执行记录（含终端上线后的补投）/ 取消定时任务 |
+| `notification.deliver` | 服务端 → 客户端 | 推送一条通知 |
+| `notification.fetch_recent` / `notification.recent` | 双向 | 拉取近期通知；带上 `unread_only` 时只返回本终端尚未已读的通知 |
+| `notification.read` / `notification.read_sync` | 客户端 → 服务端 / 服务端 → 客户端 | 标记已读 / 把其他终端的已读状态同步过来 |
+| `notification.ack` | 客户端 → 服务端 | 通知送达回执 |
+| `notification.reminder_action` | 客户端 → 服务端 | 处理提醒类通知（确认 / 稍后提醒 / 完成） |
+| `agent_loop.resume_requested` / `agent_loop.resume_notification_ack` | 服务端 → 客户端 / 客户端 → 服务端 | 要求终端恢复一次挂起的运行 / 终端确认已处理该恢复通知 |
 | `release.push` | 服务端 → 客户端 | 版本发布推送（OTA） |
 
 ### 跨进程在线状态
@@ -240,12 +248,22 @@ WS /api/v1/agents/client/websocket
 |------|------|
 | `POST /api/v1/agents/client/primary-dispatch` | 转发主任务到在线客户端 |
 | `GET /api/v1/agents/client/online-desktops` | 查询在线桌面端 |
+| `GET /api/v1/agents/client/collaborations/reconnect` | 查询终端重连后仍需处理的未终态协同任务 |
+| `POST /api/v1/agents/client/collaborations/{task_id}/feedback` | 回报协同任务的执行状态、结果或错误 |
+| `POST /api/v1/client/notifications/batch-read` | 批量标记通知已读，并同步到其他终端 |
+| `POST /api/v1/client/notifications/deliveries/{delivery_id}/ack` | 通知送达回执 |
+| `POST /api/v1/client/notifications/deliveries/{delivery_id}/reminder-action` | 处理提醒类通知 |
+| `POST /api/v1/run/checkpoints/{checkpoint_id}/resume-notification-ack` | 确认已处理智能体循环的恢复通知 |
 | `/api/v1/agents/client/schedules` | 客户端定时任务 CRUD、启停、执行记录、结果上报 |
 | `/api/v1/agents/client/collaborations` | 协同任务 CRUD |
 | `POST /api/v1/agents/client/broadcast` | 跨渠道语音广播 |
 | `POST /api/v1/agents/client/check-update` | 检查更新 |
 | `GET /api/v1/agents/client/releases/{download_token}/download` | 下载安装包 |
 | `POST /api/v1/agents/client/release/report-status` | 上报安装状态 |
+
+:::tip 长连接只负责接收，写操作走 REST
+长连接适合接收服务端推送。客户端的写操作——标记已读、送达回执、处理提醒、回报协同任务、重连后补拉未结任务、确认恢复通知——都提供了 REST 接口，并与长连接上的对应事件使用同一套校验。自行实现客户端时，建议写操作走 REST：长连接断开期间发起的写操作不会丢失，状态或版本冲突时会得到明确的 `409` 响应。长连接上的对应事件仍然保留，兼容已有的客户端。
+:::
 
 ---
 

@@ -96,9 +96,22 @@
 助理的接入凭证已签发，并且助理进程至少接入过平台一次。否则派发待办时会提示「该主体尚未接入」。
 :::
 
-## 使用 Java SDK 运行后台数字助理或智能体机器人
+## 向助理或智能体机器人交代任务
 
-除 CLI 外，也可以使用 Java SDK 的 `DigitalWorker` 构建后台数字助理或智能体机器人的驻留进程，适合需要与 Java 后台服务深度集成的场景。
+助理进程上线后，可以在桌面客户端的发送菜单中选择「派发待办」，把任务内容和附件交给它后台执行；也可以通过接口或 SDK 派发。操作步骤见[派发待办与发送通知](/user-guide/collaboration/dispatch-tasks)。
+
+## 使用 SDK 运行后台数字助理或智能体机器人
+
+除 CLI 外，也可以使用 Python SDK、Java SDK 或 Node SDK 的 `DigitalWorker` 构建后台数字助理或智能体机器人的驻留进程，适合需要与已有的后台服务集成，或者需要自定义执行逻辑的场景。三个 SDK 都支持：
+
+| 能力 | 说明 |
+|------|------|
+| 以协同主体身份上线 | 使用 API Key / JWT 时默认以智能体机器人身份上线，叠加接入凭证后可以以后台数字助理的身份上线 |
+| 接收并执行待办 | 待办中附带的文件作为本次执行的输入文件 |
+| 派发待办、发送通知 | 需要使用账号凭证运行，见[派发待办与发送通知](/user-guide/collaboration/dispatch-tasks) |
+| 请用户本人操作 | 提供 `request_user_action` 工具，遇到登录、授权等事项时请人处理，见[后台介入事项](/user-guide/collaboration/attention) |
+
+下面以 Java SDK 为例说明认证与凭证配置。Python SDK 的配置方式见 [Python SDK 文档](https://snz1dp.github.io/taiyiflow-pythonsdk/)中的「数字员工」章节；Node SDK 处于预览阶段，尚未在真实平台完成联调，配置方式见 [Node SDK 文档](https://snz1dp.github.io/taiyiflow-nodesdk/)。
 
 ### 认证与凭证配置
 
@@ -139,7 +152,7 @@ identity:
 
 ### 待办任务接收
 
-以 `assistant` 或 `agentbot` 主体身份上线的 worker 可以接收并执行平台派发的待办任务（`task_kind=todo`）。待办与协同任务同构，走同一执行链，支持 taskId 幂等、取消、暂停和断连恢复。
+以 `assistant` 或 `agentbot` 主体身份上线的 worker 可以接收并执行平台派发的待办任务（`task_kind=todo`）。待办中附带的文件作为本轮执行的输入文件。待办与协同任务同构，走同一执行链，支持 taskId 幂等、取消、暂停和断连恢复。
 
 详细的 Java SDK 协同能力说明见 [Java SDK 文档](https://snz1dp.github.io/taiyiflow-javasdk/) 中的「数字员工」与「协同」章节。
 
@@ -152,6 +165,10 @@ identity:
 ### 派发待办时提示「该主体尚未接入」
 
 目标助理或机器人还没有以自己的凭证接入过平台。请先签发凭证并启动它的进程。
+
+### 桌面客户端的发送菜单中没有「派发待办」
+
+请确认服务端已开启功能开关 `agent_principals`，并刷新或重新登录客户端。
 
 ### 后台数字助理发送通知或协同任务被拒绝
 

@@ -96,10 +96,19 @@ AI 可以发起、转达、提醒审批，但不能代替人做决定：
 | 部门共享服务 | 管理员创建一个「独立服务」形态的智能体机器人并归属到部门，部门成员可以向它提出请求，结果返回给派活的人 |
 | 代表个人对外 | 为某个人创建「代表人」形态的智能体机器人，被服务人及其关系圈内的人可以联系它，审批与结果默认送达被服务人 |
 
+## 任务交代之后：通知、待办与介入
+
+协同不只是「把任务发出去」，还包括任务执行过程中的往来：
+
+- **交代任务**：人把待办和附件派给助理或智能体机器人，目标离线时排队，上线后执行，见[派发待办与发送通知](/user-guide/collaboration/dispatch-tasks)；
+- **接收消息**：执行结果、审批请求和各类提醒汇入通知中心，在线实时送达，离线不丢失，见[通知中心](/user-guide/collaboration/notifications)；
+- **需要人介入**：后台会话遇到提问、确认、登录授权等只有人能处理的事情时挂起等待，处理完成后继续执行，见[后台介入事项](/user-guide/collaboration/attention)。
+
 ## 延伸阅读
 
 - [协同主体的定义](/user-guide/collaboration/principles) — 四类角色的详细定义与区别
 - [协同方式与协同规则](/user-guide/collaboration/collaboration-rules) — 谁能给谁发什么
 - [联系策略与通知策略](/user-guide/collaboration/contact-policy) — 如何配置谁能联系、何时送达
 - [协同主体的管理与使用](/user-guide/collaboration/manage-principals) — 管理后台、桌面客户端与助理进程的操作入口
-- [集成方式总览](/integration/overview) — Java SDK / Python SDK / CLI 的集成路径与协同主体关系
+- [派发待办与发送通知](/user-guide/collaboration/dispatch-tasks) / [通知中心](/user-guide/collaboration/notifications) / [后台介入事项](/user-guide/collaboration/attention) — 日常使用的操作方法
+- [集成方式总览](/integration/overview) — Python SDK / Java SDK / Node SDK / CLI 的集成路径与协同主体关系

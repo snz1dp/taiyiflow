@@ -134,7 +134,10 @@ const baseConfig = defineConfig({
             { text: '协同主体的定义', link: '/user-guide/collaboration/principles' },
             { text: '协同方式与协同规则', link: '/user-guide/collaboration/collaboration-rules' },
             { text: '联系策略与通知策略', link: '/user-guide/collaboration/contact-policy' },
-            { text: '协同主体的管理与使用', link: '/user-guide/collaboration/manage-principals' }
+            { text: '协同主体的管理与使用', link: '/user-guide/collaboration/manage-principals' },
+            { text: '派发待办与发送通知', link: '/user-guide/collaboration/dispatch-tasks' },
+            { text: '通知中心', link: '/user-guide/collaboration/notifications' },
+            { text: '后台介入事项', link: '/user-guide/collaboration/attention' }
           ]
         },
         {
@@ -195,6 +198,7 @@ const baseConfig = defineConfig({
             { text: 'JS SDK 文档（外部）', link: jsSdkDocsUrl, target: '_blank', rel: 'noopener noreferrer' },
             { text: 'Python SDK 文档（外部）', link: pythonSdkDocsUrl, target: '_blank', rel: 'noopener noreferrer' },
             { text: 'Java SDK 文档（外部）', link: javaSdkDocsUrl, target: '_blank', rel: 'noopener noreferrer' },
+            { text: 'Node SDK（预览）', link: '/integration/nodesdk' },
             { text: '智能体前端集成与二次开发', link: '/integration/chatui' },
             { text: '集成代码示例', link: '/integration/examples' }
           ]
@@ -235,6 +239,7 @@ const baseConfig = defineConfig({
             { text: 'JS SDK 文档（外部）', link: jsSdkDocsUrl, target: '_blank', rel: 'noopener noreferrer' },
             { text: 'Python SDK 文档（外部）', link: pythonSdkDocsUrl, target: '_blank', rel: 'noopener noreferrer' },
             { text: 'Java SDK 文档（外部）', link: javaSdkDocsUrl, target: '_blank', rel: 'noopener noreferrer' },
+            { text: 'Node SDK（预览）', link: '/integration/nodesdk' },
             { text: '智能体前端集成与二次开发', link: '/integration/chatui' },
             { text: '集成代码示例', link: '/integration/examples' },
             { text: '认证与鉴权', link: '/integration/authentication' },

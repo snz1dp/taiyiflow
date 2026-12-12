@@ -60,7 +60,7 @@
 - **接收待办**：人可以随时向助理派发待办，其他人不能向它派发。助理在线时立即收到，离线时待办进入队列，等待助理上线后执行。
 
 :::tip 运行方式
-后台数字助理可以借助 CLI 的协同驻留进程（`worker`）运行，也可以使用 Java SDK 的 `DigitalWorker` 构建。详见[协同主体的管理与使用](/user-guide/collaboration/manage-principals)。
+后台数字助理可以借助 CLI 的协同驻留进程（`worker`）运行，也可以使用 Python SDK、Java SDK 或 Node SDK 的 `DigitalWorker` 构建。详见[协同主体的管理与使用](/user-guide/collaboration/manage-principals)。
 :::
 
 ## 智能体机器人

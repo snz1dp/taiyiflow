@@ -103,10 +103,11 @@ for line in response.iter_lines(decode_unicode=True):
 | **JS SDK** | 在 Web 页面嵌入完整对话组件 | [JS SDK 集成](/integration/jssdk) |
 | **Python SDK** | Python 后台异步多会话、工具/MCP、数字员工 | [Python SDK 外部文档](https://snz1dp.github.io/taiyiflow-pythonsdk/) |
 | **Java SDK** | Java 后台多会话、Spring Boot、数字员工 | [Java SDK 外部文档](https://snz1dp.github.io/taiyiflow-javasdk/) |
+| **Node SDK**（预览） | Node.js 后台多会话、本地工具、数字员工 | [Node SDK 外部文档](https://snz1dp.github.io/taiyiflow-nodesdk/) · [导览](/integration/nodesdk) |
 | **SSE / WebSocket API** | 其他语言、轻量调用或自行实现协议 | [流式对话 API](/integration/stream-api) · [WebSocket 接口](/integration/websocket-api) |
 | **REST API** | 会话、技能、文件等管理与查询操作 | [REST API 索引](/integration/rest-api) |
 
-Python / Java SDK 负责后台多会话、工具执行、权限审批和恢复；JS SDK 负责 Web 页面嵌入；CLI 是可直接使用的独立终端客户端，三者不要混用选型。
+Python / Java / Node SDK 负责后台多会话、工具执行、权限审批和恢复；JS SDK 负责 Web 页面嵌入；CLI 是可直接使用的独立终端客户端，按团队技术栈和是否需要本地工具分别选型，不要混用。
 
 ## 第 6 步：继续集成验证（2 分钟）
 
