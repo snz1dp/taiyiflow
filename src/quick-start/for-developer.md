@@ -103,7 +103,7 @@ for line in response.iter_lines(decode_unicode=True):
 | **JS SDK** | 在 Web 页面嵌入完整对话组件 | [JS SDK 集成](/integration/jssdk) |
 | **Python SDK** | Python 后台异步多会话、工具/MCP、数字员工 | [Python SDK 外部文档](https://snz1dp.github.io/taiyiflow-pythonsdk/) |
 | **Java SDK** | Java 后台多会话、Spring Boot、数字员工 | [Java SDK 外部文档](https://snz1dp.github.io/taiyiflow-javasdk/) |
-| **Node SDK**（预览） | Node.js 后台多会话、本地工具、数字员工 | [Node SDK 外部文档](https://snz1dp.github.io/taiyiflow-nodesdk/) · [导览](/integration/nodesdk) |
+| **Node SDK** | Node.js 后台多会话、本地工具、数字员工 | [Node SDK 外部文档](https://snz1dp.github.io/taiyiflow-nodesdk/) · [导览](/integration/nodesdk) |
 | **SSE / WebSocket API** | 其他语言、轻量调用或自行实现协议 | [流式对话 API](/integration/stream-api) · [WebSocket 接口](/integration/websocket-api) |
 | **REST API** | 会话、技能、文件等管理与查询操作 | [REST API 索引](/integration/rest-api) |
 

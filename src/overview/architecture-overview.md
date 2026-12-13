@@ -78,7 +78,7 @@ graph TB
 | **JS SDK** | TypeScript | 将对话能力嵌入第三方 Web 系统 | 由集成方引入 |
 | **Python SDK** | Python 3.11+ / asyncio | 后台多会话、工具与 MCP、执行恢复、数字员工 | 集成方后台或 Worker 进程 |
 | **Java SDK** | Java 21+ 运行时 / 虚拟线程 | 后台多会话、工具与 MCP、数字员工、Spring Boot 集成 | 集成方后台或 Worker 进程 |
-| **Node SDK（预览）** | TypeScript / Node.js 22+ | 流式对话、多会话、工具与 MCP、数字员工；尚未在真实平台完成联调 | 集成方后台或 Worker 进程 |
+| **Node SDK** | TypeScript / Node.js 22+ | 流式对话、多会话、工具与 MCP、数字员工；尚未在真实平台完成联调 | 集成方后台或 Worker 进程 |
 
 ## 后端核心模块
 

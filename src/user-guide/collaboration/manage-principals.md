@@ -111,7 +111,7 @@
 | 派发待办、发送通知 | 需要使用账号凭证运行，见[派发待办与发送通知](/user-guide/collaboration/dispatch-tasks) |
 | 请用户本人操作 | 提供 `request_user_action` 工具，遇到登录、授权等事项时请人处理，见[后台介入事项](/user-guide/collaboration/attention) |
 
-下面以 Java SDK 为例说明认证与凭证配置。Python SDK 的配置方式见 [Python SDK 文档](https://snz1dp.github.io/taiyiflow-pythonsdk/)中的「数字员工」章节；Node SDK 处于预览阶段，尚未在真实平台完成联调，配置方式见 [Node SDK 文档](https://snz1dp.github.io/taiyiflow-nodesdk/)。
+下面以 Java SDK 为例说明认证与凭证配置。Python SDK 的配置方式见 [Python SDK 文档](https://snz1dp.github.io/taiyiflow-pythonsdk/)中的「数字员工」章节；Node SDK 尚未在真实平台完成联调，配置方式见 [Node SDK 文档](https://snz1dp.github.io/taiyiflow-nodesdk/)。
 
 ### 认证与凭证配置
 

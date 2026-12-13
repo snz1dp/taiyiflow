@@ -1,4 +1,4 @@
-# Node SDK（预览）
+# Node SDK
 
 > Node SDK 是太乙智启面向 Node.js 的服务端 SDK（npm 包名 `taiyiflow-sdk`）。它让你用 Node.js 主动调用智能体，或把一个 Node.js 进程部署为接收平台任务的数字员工。本篇说明它解决什么问题、能做什么、如何开始，以及上手前需要知道的限制。
 

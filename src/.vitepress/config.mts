@@ -198,7 +198,7 @@ const baseConfig = defineConfig({
             { text: 'JS SDK 文档（外部）', link: jsSdkDocsUrl, target: '_blank', rel: 'noopener noreferrer' },
             { text: 'Python SDK 文档（外部）', link: pythonSdkDocsUrl, target: '_blank', rel: 'noopener noreferrer' },
             { text: 'Java SDK 文档（外部）', link: javaSdkDocsUrl, target: '_blank', rel: 'noopener noreferrer' },
-            { text: 'Node SDK（预览）', link: '/integration/nodesdk' },
+            { text: 'Node SDK', link: '/integration/nodesdk' },
             { text: '智能体前端集成与二次开发', link: '/integration/chatui' },
             { text: '集成代码示例', link: '/integration/examples' }
           ]
@@ -239,7 +239,7 @@ const baseConfig = defineConfig({
             { text: 'JS SDK 文档（外部）', link: jsSdkDocsUrl, target: '_blank', rel: 'noopener noreferrer' },
             { text: 'Python SDK 文档（外部）', link: pythonSdkDocsUrl, target: '_blank', rel: 'noopener noreferrer' },
             { text: 'Java SDK 文档（外部）', link: javaSdkDocsUrl, target: '_blank', rel: 'noopener noreferrer' },
-            { text: 'Node SDK（预览）', link: '/integration/nodesdk' },
+            { text: 'Node SDK', link: '/integration/nodesdk' },
             { text: '智能体前端集成与二次开发', link: '/integration/chatui' },
             { text: '集成代码示例', link: '/integration/examples' },
             { text: '认证与鉴权', link: '/integration/authentication' },
