@@ -228,7 +228,7 @@ Authorization: Bearer <token>
 |------|------|------|
 | GET | `/agents/client/principals` | 我的主体列表：我的桌面主体、后台数字助理，以及可以联系的智能体机器人 |
 | GET/PUT | `/agents/client/principals/{principal_id}/notification-policy` | 查询 / 更新通知策略 |
-| POST | `/agents/client/principals/todos` | 派发待办，可带附件 → [派发待办与发送通知](/user-guide/collaboration/dispatch-tasks) |
+| POST | `/agents/client/principals/todos` | 派发待办，可带附件与执行选项（模型、深度思考、联网搜索、知识库）→ [派发待办与发送通知](/user-guide/collaboration/dispatch-tasks) |
 | POST | `/agents/client/principals/notices` | 发送通知 |
 | GET | `/agents/client/principals/{principal_id}/credential` | 我的助理凭证状态 |
 | POST | `/agents/client/principals/{principal_id}/credential` | 签发我的助理凭证 |
