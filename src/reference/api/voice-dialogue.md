@@ -116,6 +116,7 @@ wss://example.com/api/v1/agents/dialogue/websocket?device-id=dev-001&client-id=w
 | `stop_tts_notify_voice` | `assets/tts_notify.mp3` | 提示音文件 |
 | `enable_websocket_ping` | `true` | 启用 WebSocket 心跳响应 |
 | `tts_audio_send_delay` | `0` | 音频包发送间隔，`0` 表示按音频帧率精确控制 |
+| `echo_aec_mode` | `off` | 服务端回声处理模式：`off` 关闭 / `measure` 仅测量 / `cancel` 自适应消除 |
 | `exit_commands` | `["退出小启", "关闭小启"]` | 触发退出流程的命令 |
 | `wakeup_words` | `["你好小启", "小启同学", "小启小启"]` | 默认唤醒词列表 |
 | `mcp_endpoint` | `""` | MCP 接入点地址 |
@@ -195,6 +196,7 @@ wss://example.com/api/v1/agents/dialogue/websocket?device-id=dev-001&client-id=w
 | `enable_wakeup_window_expire_notify` | 是否提示唤醒窗口过期 |
 | `close_connection_no_voice_time` | 连接无语音关闭阈值 |
 | `tts_audio_send_delay` | 音频发送间隔配置 |
+| `echo_aec_mode` | 参考信号回声处理模式，默认取自平台「人机对话配置」 |
 | `enable_welcome_notify` / `welcome_notify_text` | 欢迎语开关与内容 |
 | `enable_stop_tts_notify` | 结束提示音开关 |
 | `assistant_initiative_close` | 助手主动关闭会话策略 |
@@ -205,6 +207,7 @@ wss://example.com/api/v1/agents/dialogue/websocket?device-id=dev-001&client-id=w
 - **说话人约束**：`only_answer_last_speaker=true` 时，会话带着"仅响应当前有效说话人"的约束进入识别与对话链路。
 - **欢迎语**：由 `enable_welcome_notify` 与 `welcome_notify_text` 共同决定；连接参数可覆盖开关，文本内容来自对话设置或默认配置。
 - **TTS 结束提示音**：由 `enable_stop_tts_notify` 与 `stop_tts_notify_voice` 共同决定；连接参数只覆盖开关，资源路径来自服务配置或数据库设置。
+- **回声处理模式**：`echo_aec_mode` 取值为 `off`（关闭，默认）/ `measure`（仅测量，只记录回声时延测量日志）/ `cancel`（自适应消除扬声器回声），默认值来自平台「人机对话配置」中的「回声处理模式」。仅在客户端通过 `config` 消息声明 `speaker_output_mode=true`（外放音箱）时生效；耳机模式，以及不声明该字段的终端（如通过 MQTT 网关接入的设备）始终按直通处理。客户端可在通话中通过 `config` 消息下发 `echo_aec_mode` 覆盖平台配置，未下发时沿用平台配置，非法值回退为 `off`。Electron 的「系统设置 → 音频设备 → 回声处理模式」默认为「跟随服务端配置」（不下发该字段），选择具体模式后以本机选择为准，并在下一通通话开始时生效。
 - **MCP 挂载**：请求带有 `client-mcp-servers` 时，服务端先解析客户端声明的 MCP Server，再基于当前流程加载服务端可用 MCP 工具。
 
 ## 客户端接入建议
