@@ -111,6 +111,7 @@ sequenceDiagram
 | `function.name` | 工具函数名 | ❌ |
 | `function.arguments` | 工具参数（已由模型按 schema 生成） | ❌ |
 | `event_type` | 冗余字段，兼容不解析 SSE `event:` 行的客户端 | ❌ |
+| `timeout_seconds` | 服务端对本次执行的等待超时（秒），目前随 `run_code` 调用下发，客户端据此收窄脚本执行预算 | ❌ |
 
 :::warning 工具名匹配建议
 下发时 `function.name` 可能带有 `c_` 前缀或服务器名拼接。健壮的实现应：先按「server.name + function.name」精确匹配，失败时按工具名后缀回退匹配。JS SDK 的 `ClientMCPServers` 即采用此策略。
@@ -480,6 +481,141 @@ POST /api/v1/run/tool-calls/{run_id}/{call_id}/decisions
 | 结果令牌 | `result_token` 只在挂起回调中出现一次，平台仅存哈希；客户端应自行保存原值交给外部系统，勿写入日志 |
 
 智能体前端桌面端内置了完整的审批与沙箱体系；JS SDK 提供浏览器侧的权限控制（`enableSecurity: true` 开启），涵盖权限申请、安全策略与审计日志。
+
+## 九、代码模式（run_code）
+
+代码模式把「多次工具调用」收敛成一次 `run_code` 调用：模型提交一段 JavaScript 函数体，客户端在本地执行脚本，脚本里每次工具调用由客户端派发到本机工具，或反向调用服务端工具。桌面客户端、Node SDK、Python SDK 与 Java SDK 使用同一套协议。
+
+### 工具定义
+
+客户端在开启代码模式的请求里，把 `run_code` 放进 `client_mcp_servers.local`，并移除其余执行类工具，只保留对话控制工具（`ask_user`、`run_subtask`、`switch_to_agent`、`request_user_action`、`schedule_*`）：
+
+```json
+{
+  "name": "run_code",
+  "description": "执行一段 JavaScript 脚本编排客户端与服务端工具……",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "code": { "type": "string", "description": "脚本函数体，使用 return 返回必要结果。" },
+      "timeout": { "type": "integer", "minimum": 1, "maximum": 600, "description": "可选超时秒数，默认 600。" }
+    },
+    "required": ["code"],
+    "additionalProperties": false
+  },
+  "waiting_for_response": true
+}
+```
+
+同一请求里：
+
+- `available_tools` 列出**脚本可调**的工具名：本机工具 `c_local_<工具名>`，其他客户端工具组 `c_<组名>_<工具名>`；对话控制工具不在其中。
+- `client_instructions` 多出一层 `scope: "code_mode"`、`file_path: "code-mode"`、`priority: 14` 的说明，包含脚本 API、脚本可调的客户端工具目录与服务端工具清单。客户端在合并文本里用 `[Instructions from code-mode (code_mode, priority 14)]` 标出这一层。
+
+### 发现服务端工具
+
+发送对话请求之前，客户端先查询当前会话里脚本可调的服务端工具：
+
+```
+GET /api/v1/agents/client/tool/list?flow_id=…&session_id=…&client_type=…
+    &client_tools=c_local_read_file&client_tools=c_docs_search
+    &knowledge_scopes=…&knowledge_docs=…
+```
+
+| 参数 | 说明 |
+|------|------|
+| `flow_id`、`session_id` | 智能服务与会话 |
+| `client_type` | 客户端类型，与对话请求里的同名字段一致 |
+| `client_tools` | 客户端登记的工具名，按同名参数重复传入 |
+| `knowledge_scopes`、`knowledge_docs` | 知识范围与知识文档，按同名参数重复传入，没有时不传 |
+
+响应：
+
+```json
+{
+  "code": 0,
+  "tools": [
+    { "name": "p_search", "description": "……", "parameters": { "type": "object", "properties": {} } }
+  ]
+}
+```
+
+`tools` 里是服务端内置工具（`p_` 前缀）与服务端 MCP 工具（`s_` 前缀）。查询失败不应阻断对话请求，客户端只在说明里写明当前没有可调的服务端工具。
+
+### 脚本反向调用服务端工具
+
+脚本里 `await call("p_search", { ... })` 时，客户端发起：
+
+```
+POST /api/v1/agents/client/tool/call
+Content-Type: application/json
+
+{
+  "flow_id": "flow-1",
+  "session_id": "session-1",
+  "run_id": "run-1",
+  "call_id": "call-1",
+  "sub_call_id": "8f2c…",
+  "name": "p_search",
+  "arguments": { "query": "……" }
+}
+```
+
+| 字段 | 说明 |
+|------|------|
+| `call_id` | 触发脚本的那次 `run_code` 调用 ID |
+| `sub_call_id` | 本次子调用 ID，由客户端生成（UUID）；超时后重发必须沿用同一个 |
+| `name`、`arguments` | 服务端工具名与参数 |
+
+响应的 `code` 为 `0` 且 `success` 不为 `false` 时，`result` 是工具结果，交给脚本；否则把 `error`（或 `message`、`detail`）作为脚本里的异常。
+
+### 上报本机子调用
+
+脚本结束后、回调 `run_code` 结果之前，客户端把脚本里在本机执行的工具子调用一次性上报，供历史记录还原「代码编排」块的子调用清单：
+
+```
+POST /api/v1/agents/client/tool/sub-calls
+Content-Type: application/json
+
+{
+  "flow_id": "flow-1",
+  "session_id": "session-1",
+  "run_id": "run-1",
+  "call_id": "call-1",
+  "sub_calls": [
+    {
+      "sub_call_id": "…",
+      "name": "c_local_read_file",
+      "arguments": { "path": "a.txt" },
+      "status": "success",
+      "duration_ms": 12
+    },
+    {
+      "sub_call_id": "…",
+      "name": "c_local_write_file",
+      "arguments": { "path": "b.txt" },
+      "status": "error",
+      "error": "disk full",
+      "duration_ms": 3
+    }
+  ]
+}
+```
+
+- 只能在 `run_code` 结果回调之前上报，之后服务端不再接受补挂。
+- 服务端工具调用由服务端自己记录，不在 `sub_calls` 里；被客户端拒绝的本机调用（超出次数上限、对话控制工具、未知工具）按 `error` 上报。
+- 重复上报的子调用服务端会跳过；上报失败不影响 `run_code` 的结果。
+- `arguments` 过长时客户端会截断并标记，`error` 最长 2000 字符。
+
+### 结果与超时
+
+`run_code` 的结果按[第三节](#三、回调执行结果)回调，`result` 是脚本 `return` 值的 JSON 序列化结果；超过 64 KB 时改为 `{ "text": "…", "truncated": true, "max_bytes": 65536 }`。
+
+服务端下发 `run_code` 调用时在负载里附带 `timeout_seconds`，客户端的脚本执行预算取 `min(脚本申请的 timeout, timeout_seconds − 30 秒)`，下限 1 秒。脚本超时、被取消或抛出异常时，客户端回调失败结果，错误信息面向模型。
+
+:::tip 与挂起回填的配合
+`run_code` 带 `waiting_for_response: true`，客户端在等待审批或脚本执行期间可按[五、挂起与回填](#五、挂起与回填-长耗时-人工审批)先回调 SUSPEND，避免等到服务端超时。
+:::
 
 ## 错误处理清单
 

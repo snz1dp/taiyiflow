@@ -127,6 +127,22 @@ function callIdOf(event: { data: unknown }): string | undefined {
 
 `approve(callId)` 与 `deny(callId, reason)` 都是同步方法。拒绝及原因会作为失败结果回报给智能体。
 
+### 让模型用脚本编排工具调用（代码模式）
+
+开启代码模式后，模型会把多次工具调用写成一段 JavaScript 脚本，通过 `run_code` 交给 SDK 在本进程内执行；脚本里每次工具调用仍经过工作目录、命令白名单与权限策略的检查：
+
+```ts
+const agent = new TaiyiAgent({
+  baseUrl: process.env["TAIYIFLOW_BASE_URL"]!,
+  apiKey: process.env["TAIYIFLOW_API_KEY"]!,
+  flowId: process.env["TAIYIFLOW_FLOW_ID"]!,
+  workspace: "./workspace",
+  codeModeEnabled: true,
+});
+```
+
+代码模式默认关闭，只在执行模式的请求里生效；`agent.createSession({ codeModeOverride: "off" })` 可以单独关闭某个会话。`run_code` 本身按变更类工具审批，脚本里的工具调用不再逐个审批，但被权限策略拒绝的工具在脚本里同样不可用。协议细节见[客户端工具协议 · 代码模式](/integration/client-tool-protocol#九、代码模式-run-code)。
+
 ### 运行数字员工
 
 数字员工通过一份 YAML 文件配置，凭证只写环境变量的名称，不写入密钥：

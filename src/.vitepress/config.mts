@@ -124,7 +124,8 @@ const baseConfig = defineConfig({
             { text: '技能使用', link: '/user-guide/skills-usage' },
             { text: '知识库检索', link: '/user-guide/knowledge-base' },
             { text: '语音交互', link: '/user-guide/voice-interaction' },
-            { text: '文件处理', link: '/user-guide/file-handling' }
+            { text: '文件处理', link: '/user-guide/file-handling' },
+            { text: '代码模式（代码编排）', link: '/user-guide/code-mode' }
           ]
         },
         {
